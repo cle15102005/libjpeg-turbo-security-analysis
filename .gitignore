@@ -8,3 +8,23 @@ results/out_seeded/
 *.profraw
 *.profdata
 __pycache__/
+
+# TV2 build artifacts
+tv2/build/
+
+# TV2 fuzzing intermediate data
+tv2/results/**/default/
+tv2/results/**/corpus/
+tv2/results/**/*.profraw
+tv2/results/**/*.profdata
+tv2/results/**/*.honggfuzz.cov
+tv2/results/**/fastresume.bin
+tv2/results/**/plot_data
+tv2/results/**/fuzzer_setup
+tv2/results/**/cmdline
+tv2/results/**/fuzz_bitmap
+tv2/results/**/pid
+tv2/results/**/HF.sanitizer.log.*
+tv2/results/**/SIGABRT*.fuzz
+tv2/results/**/HONGGFUZZ.REPORT.TXT
+tv2/results/**/*.pid
