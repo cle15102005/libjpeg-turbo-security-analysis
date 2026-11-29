@@ -28,3 +28,7 @@ tv2/results/**/HF.sanitizer.log.*
 tv2/results/**/SIGABRT*.fuzz
 tv2/results/**/HONGGFUZZ.REPORT.TXT
 tv2/results/**/*.pid
+
+# Static analysis temp & crash dumps
+static/results/**/failures/
+static/src/

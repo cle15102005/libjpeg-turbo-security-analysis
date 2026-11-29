@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;nsymbols&gt;256&apos; is redundant or the array &apos;(*htblptr)-&gt;huffval[256]&apos; is accessed at index 257, which is out of bounds." verbose="Either the condition &apos;nsymbols&gt;256&apos; is redundant or the array &apos;(*htblptr)-&gt;huffval[256]&apos; is accessed at index 257, which is out of bounds." cwe="788" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jstdhuff.c" line="45" column="3" info="Array index out of bounds"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jstdhuff.c" line="41" column="32" info="Assuming that condition &apos;nsymbols&gt;256&apos; is not redundant"/>
+        </error>
+        <error id="negativeIndex" severity="warning" msg="Either the condition &apos;which_tbl&lt;0&apos; is redundant or the array &apos;cinfo-&gt;quant_tbl_ptrs[4]&apos; is accessed at index -1, which is out of bounds." verbose="Either the condition &apos;which_tbl&lt;0&apos; is redundant or the array &apos;cinfo-&gt;quant_tbl_ptrs[4]&apos; is accessed at index -1, which is out of bounds." cwe="786" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="48" column="35" info="Negative array index"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="45" column="17" info="Assuming that condition &apos;which_tbl&lt;0&apos; is not redundant"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;temp&apos; can be reduced." verbose="The scope of the variable &apos;temp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="39" column="8"/>
+            <symbol>temp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;ci&apos; can be reduced." verbose="The scope of the variable &apos;ci&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="443" column="7"/>
+            <symbol>ci</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;scanptr&apos; is assigned a value that is never used." verbose="Variable &apos;scanptr&apos; is assigned a value that is never used." cwe="563" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="526" column="13"/>
+            <symbol>scanptr</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;scanptr&apos; is assigned a value that is never used." verbose="Variable &apos;scanptr&apos; is assigned a value that is never used." cwe="563" file0="/tmp/static_work/libjpeg-turbo-v201/jcparam.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jcparam.c" line="537" column="13"/>
+            <symbol>scanptr</symbol>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;i&lt;0&apos; is always false" verbose="Condition &apos;i&lt;0&apos; is always false" cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="194" column="11" info="Condition &apos;i&lt;0&apos; is always false"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="193" column="9" info="Assignment &apos;i=(int)htbl-&gt;bits[l]&apos;, assigned value is greater than -1"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;sym&lt;0&apos; is always false" verbose="Condition &apos;sym&lt;0&apos; is always false" cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="272" column="15" info="Condition &apos;sym&lt;0&apos; is always false"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="271" column="30" info="Assignment &apos;sym=htbl-&gt;huffval[i]&apos;, assigned value is greater than -1"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;dctbl&apos; can be reduced." verbose="The scope of the variable &apos;dctbl&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="97" column="17"/>
+            <symbol>dctbl</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;actbl&apos; can be reduced." verbose="The scope of the variable &apos;actbl&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="97" column="24"/>
+            <symbol>actbl</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;pdtbl&apos; can be reduced." verbose="The scope of the variable &apos;pdtbl&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="98" column="19"/>
+            <symbol>pdtbl</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;compptr&apos; can be declared as pointer to const" verbose="Variable &apos;compptr&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="99" column="24" info="Variable &apos;compptr&apos; can be declared as pointer to const"/>
+            <symbol>compptr</symbol>
+        </error>
+        <error id="shiftTooManyBitsSigned" severity="portability" msg="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" verbose="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" cwe="758" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="586" column="11" info="Shift"/>
+        </error>
+        <error id="shiftTooManyBitsSigned" severity="portability" msg="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" verbose="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" cwe="758" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="614" column="15" info="Shift"/>
+        </error>
+        <error id="shiftTooManyBitsSigned" severity="portability" msg="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" verbose="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" cwe="758" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="682" column="11" info="Shift"/>
+        </error>
+        <error id="shiftTooManyBitsSigned" severity="portability" msg="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" verbose="Shifting signed 32-bit value by 31 bits is implementation-defined behaviour" cwe="758" file0="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdhuff.c" line="704" column="15" info="Shift"/>
+        </error>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;index&gt;=(2*16)&apos; is redundant or the array &apos;cinfo-&gt;arith_ac_K[16]&apos; is accessed at index 16, which is out of bounds." verbose="Either the condition &apos;index&gt;=(2*16)&apos; is redundant or the array &apos;cinfo-&gt;arith_ac_K[16]&apos; is accessed at index 16, which is out of bounds." cwe="788" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="409" column="24" info="Array index out of bounds"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="405" column="28" info="Assuming that condition &apos;index&gt;=(2*16)&apos; is not redundant"/>
+        </error>
+        <error id="negativeIndex" severity="warning" msg="Either the condition &apos;index&lt;0&apos; is redundant or the array &apos;cinfo-&gt;ac_huff_tbl_ptrs[4]&apos; is accessed at index -1, which is out of bounds." verbose="Either the condition &apos;index&lt;0&apos; is redundant or the array &apos;cinfo-&gt;ac_huff_tbl_ptrs[4]&apos; is accessed at index -1, which is out of bounds." cwe="786" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="484" column="41" info="Negative array index"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="482" column="17" info="Assuming that condition &apos;index&lt;0&apos; is not redundant"/>
+        </error>
+        <error id="arrayIndexOutOfBoundsCond" severity="warning" msg="Either the condition &apos;n&gt;=4&apos; is redundant or the array &apos;cinfo-&gt;quant_tbl_ptrs[4]&apos; is accessed at index 4, which is out of bounds." verbose="Either the condition &apos;n&gt;=4&apos; is redundant or the array &apos;cinfo-&gt;quant_tbl_ptrs[4]&apos; is accessed at index 4, which is out of bounds." cwe="788" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="529" column="30" info="Array index out of bounds"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="526" column="11" info="Assuming that condition &apos;n&gt;=4&apos; is not redundant"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;index&lt;0&apos; is always false" verbose="Condition &apos;index&lt;0&apos; is always false" cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="405" column="15" info="Condition &apos;index&lt;0&apos; is always false"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="398" column="5" info="Assignment &apos;index=*next_input_byte++&apos;, assigned value is greater than -1"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;index&lt;0&apos; is always false" verbose="Condition &apos;index&lt;0&apos; is always false" cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="486" column="17" info="Condition &apos;index&lt;0&apos; is always false"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="447" column="5" info="Assignment &apos;index=*next_input_byte++&apos;, assigned value is greater than -1"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;!get_soi(cinfo)&apos; is always false" verbose="Condition &apos;!get_soi(cinfo)&apos; is always false" cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="990" column="11" info="Condition &apos;!get_soi(cinfo)&apos; is always false"/>
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="990" column="19" info="Calling function &apos;get_soi&apos; returns 1"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;count&apos; can be reduced." verbose="The scope of the variable &apos;count&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="439" column="17"/>
+            <symbol>count</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;prec&apos; can be reduced." verbose="The scope of the variable &apos;prec&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="511" column="13"/>
+            <symbol>prec</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;version&apos; can be reduced." verbose="The scope of the variable &apos;version&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="684" column="16"/>
+            <symbol>version</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;flags0&apos; can be reduced." verbose="The scope of the variable &apos;flags0&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="684" column="25"/>
+            <symbol>flags0</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;flags1&apos; can be reduced." verbose="The scope of the variable &apos;flags1&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="684" column="33"/>
+            <symbol>flags1</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;transform&apos; can be reduced." verbose="The scope of the variable &apos;transform&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="684" column="41"/>
+            <symbol>transform</symbol>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;cinfo-&gt;image_height&apos; is less than zero." verbose="The unsigned expression &apos;cinfo-&gt;image_height&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="270" column="27" info="Unsigned less than zero"/>
+            <symbol>cinfo-&gt;image_height</symbol>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;cinfo-&gt;image_width&apos; is less than zero." verbose="The unsigned expression &apos;cinfo-&gt;image_width&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="270" column="54" info="Unsigned less than zero"/>
+            <symbol>cinfo-&gt;image_width</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;data&apos; can be declared as pointer to const" verbose="Parameter &apos;data&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="601" column="46" info="Parameter &apos;data&apos; can be declared as pointer to const"/>
+            <symbol>data</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;data&apos; can be declared as pointer to const" verbose="Parameter &apos;data&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="677" column="47" info="Parameter &apos;data&apos; can be declared as pointer to const"/>
+            <symbol>data</symbol>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="251" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="315" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="394" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="443" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="516" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="572" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="716" column="3"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="768" column="5"/>
+        </error>
+        <error id="truncLongCastAssignment" severity="style" msg="int result is assigned to long variable. If the variable is long to avoid loss of information, then you have loss of information." verbose="int result is assigned to long variable. If the variable is long to avoid loss of information, then there is loss of information. To avoid loss of information you must cast a calculation operand to long, for example &apos;l = a * b;&apos; =&gt; &apos;l = (long)a * b;&apos;." cwe="197" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="868" column="3"/>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;action&apos; is assigned a value that is never used." verbose="Variable &apos;action&apos; is assigned a value that is never used." cwe="563" file0="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/jdmarker.c" line="1212" column="14"/>
+            <symbol>action</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;out_ptr&apos; can be reduced." verbose="The scope of the variable &apos;out_ptr&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdbmp.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdbmp.c" line="373" column="21"/>
+            <symbol>out_ptr</symbol>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;biClrUsed&apos; is less than zero." verbose="The unsigned expression &apos;biClrUsed&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/rdbmp.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdbmp.c" line="545" column="19" info="Unsigned less than zero"/>
+            <symbol>biClrUsed</symbol>
+        </error>
+        <error id="duplicateExpression" severity="style" msg="Same expression on both sides of &apos;==&apos;." verbose="Finding the same expression on both sides of an operator is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="638" column="56"/>
+        </error>
+        <error id="duplicateExpression" severity="style" msg="Same expression on both sides of &apos;==&apos;." verbose="Finding the same expression on both sides of an operator is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="661" column="56"/>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;w&apos; is less than zero." verbose="The unsigned expression &apos;w&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="590" column="9" info="Unsigned less than zero"/>
+            <symbol>w</symbol>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;h&apos; is less than zero." verbose="The unsigned expression &apos;h&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="590" column="19" info="Unsigned less than zero"/>
+            <symbol>h</symbol>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;maxval&apos; is less than zero." verbose="The unsigned expression &apos;maxval&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="590" column="34" info="Unsigned less than zero"/>
+            <symbol>maxval</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="152" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="180" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="215" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="254" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="289" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="322" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="344" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="380" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="412" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="448" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="499" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;rescale&apos; can be declared as pointer to const" verbose="Variable &apos;rescale&apos; can be declared as pointer to const" cwe="398" file0="/tmp/static_work/libjpeg-turbo-v201/rdppm.c">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/rdppm.c" line="526" column="21" info="Variable &apos;rescale&apos; can be declared as pointer to const"/>
+            <symbol>rescale</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cmyk_to_rgb&apos; is never used." verbose="The function &apos;cmyk_to_rgb&apos; is never used." cwe="561">
+            <location file="/tmp/static_work/libjpeg-turbo-v201/cmyk.h" line="52" column="0"/>
+            <symbol>cmyk_to_rgb</symbol>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 113/592 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 113/592 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>
