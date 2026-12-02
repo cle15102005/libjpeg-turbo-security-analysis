@@ -57,7 +57,7 @@ elif [ "${FUZZER}" = "hfuzz" ]; then
     mkdir -p "${CORPUS_DIR}" "${CRASH_DIR}"
     cp -f "${SEED_DIR}"/* "${CORPUS_DIR}/"
     honggfuzz -P --input "${CORPUS_DIR}" --crashdir "${CRASH_DIR}" \
-        --threads 1 --tmout_sigvtalrm --timeout 2 --exit_upon_crash=0 \
+        --threads 1 --tmout_sigvtalrm --timeout 2 \
         -- "${FUZZ_BIN}" >/tmp/tv2_hfuzz_${TARGET}.log 2>&1 &
     FUZZ_PID=$!
 else

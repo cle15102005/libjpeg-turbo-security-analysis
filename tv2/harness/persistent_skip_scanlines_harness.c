@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <unistd.h>
 #include <setjmp.h>
 
 #include <jpeglib.h>
