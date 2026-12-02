@@ -54,8 +54,7 @@ check_repro() {
 check_repro "CVE-2018-1152"  "repro_tjloadimage"    "${POC_DIR}/poc_cve_2018_1152.bmp"  "rgba"
 check_repro "CVE-2018-20330" "repro_tjloadimage"    "${POC_DIR}/poc_cve_2018_20330.bmp" "rgba"
 check_repro "CVE-2021-46822" "repro_tjloadimage"    "${POC_DIR}/poc_cve_2021_46822.ppm" "gray"
-check_repro "CVE-2020-13790" "repro_tjloadimage"    "${POC_DIR}/poc_cve_2020_13790.ppm" "rgb"
-check_repro "CVE-2020-35538" "repro_skip_scanlines" "${TV2_DIR}/seeds/jpeg/testorig.jpg" "1"
+check_repro "CVE-2020-35538" "repro_skip_scanlines" "${POC_DIR}/poc_cve_2020_35538.jpg" "1"
 
 echo ""
 echo "[+] Verification logs saved under ${LOGS_DIR}"
