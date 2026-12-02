@@ -76,7 +76,7 @@ if command -v hfuzz-clang >/dev/null 2>&1; then
     cmake "${TARGETS_DIR}/libjpeg-turbo-1.5.90" -DENABLE_SHARED=0 -DWITH_SIMD=0 -DWITH_TURBOJPEG=1
     make -j"$(nproc)" turbojpeg-static jpeg-static
 
-    INC_HF="-I${TARGETS_DIR}/libjpeg-turbo-1.5.90 -I${BDIR_HF} -I${HFUZZ_DIR}/includes"
+    INC_HF="-I${TARGETS_DIR}/libjpeg-turbo-1.5.90 -I${BDIR_HF} -I${HFUZZ_DIR}/libhfuzz -I${HFUZZ_DIR}/includes"
     HF_FLAGS="-DUSE_HONGGFUZZ -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1"
     hfuzz-clang ${HF_FLAGS} ${INC_HF} "${HARNESS_DIR}/persistent_harness.c" \
         "${BDIR_HF}/libturbojpeg.a" -lm -o "${BUILD_DIR}/hfuzz_tjloadimage_v1590"
