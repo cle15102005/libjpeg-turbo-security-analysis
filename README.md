@@ -1,59 +1,79 @@
-# TV1 (Hải) — CLI Fuzzing & Baseline Verification (`libjpeg-turbo` v1.5.90 vs v2.1.5.1)
+# Static and Dynamic Security Analysis of `libjpeg-turbo`
 
-Nhánh này nâng cấp pipeline CLI Fuzzing sang cặp phiên bản thống nhất của cả nhóm:
-- **Target chứa lỗi:** `libjpeg-turbo v1.5.90`
-- **Bản đã vá đối chiếu:** `libjpeg-turbo v2.1.5.1`
+**IT4508E — Software Security Final Project**  
+Comparative empirical study across **Dynamic Fuzzing** (CLI & API), **Rule-based Static Analysis**, and **Bounded Model Checking** on `libjpeg-turbo`.
 
-## 1. Phạm vi 5 CVE phía CLI của TV1
-| CVE | Loại lỗi | Binary & Cờ CLI | File / Hàm |
-|---|---|---|---|
-| `CVE-2018-14498` | Heap Buffer Over-read (`CWE-125`) | `cjpeg` | `rdbmp.c` (`get_8bit_row`) |
-| `CVE-2020-13790` | Heap Buffer Over-read (`CWE-125`) | `cjpeg` | `rdppm.c` (`get_rgb_row`) |
-| `CVE-2018-11813` | Infinite EOF Loop / DoS (`CWE-835`) | `cjpeg -targa` | `rdtarga.c` (`read_non_rle_pixel`) |
-| `CVE-2018-19664` | Heap Buffer Over-read (`CWE-125`) | `djpeg -bmp -colors 256` | `wrbmp.c` (`put_pixel_rows`) |
-| `CVE-2020-17541` | Stack Buffer Overflow (`CWE-121`) | `jpegtran -rotate 90` | `jchuff.c` (Huffman encoder) |
+---
 
-> **Lưu ý từ đợt rà soát seed cũ:**
-> 1. Các bản cũ chạy trên `v2.0.1` nên không chạm `CVE-2018-14498` và `CVE-2018-11813`. Bản `v1.5.90` chứa đủ cả 5 CVE CLI trên.
-> 2. Chế độ `seeded` cũ bị `0 crashes` vì đưa thẳng file PoC đã crash vào `-i` (AFL++ loại bỏ seed crash lúc dry-run). Pipeline mới tách riêng `seeds/poc_targeted/` (chỉ để verify baseline) và `seeds/near_poc/` (ảnh hợp lệ gần ngưỡng lỗi để AFL++ tự đột biến).
-> 3. Đã bổ sung `seed_ppm_lowmaxval.ppm` (`maxval=15`) vì ảnh từ ImageMagick mặc định có `maxval=255`, không bao giờ đi vào nhánh `rescale[]` của `CVE-2020-13790`.
+## 1. Target Versions & 9 CVEs (6 Bug Classes)
 
-## 2. Cách chạy lại từ đầu trong Docker
+| Role | Version | Purpose |
+|---|---|---|
+| **Vulnerable Baseline** | `libjpeg-turbo v1.5.90` (2.0 beta1) | Contains all 9 target CVEs; supports CMake + TurboJPEG `tjLoadImage()` |
+| **Patched Baseline** | `libjpeg-turbo v2.1.5.1` | Patches all 9 target CVEs; used for cross-version verification & diffing |
 
-### Bước 1: Build & Start Container
-Trên **WSL2** hoặc **PowerShell** tại thư mục gốc repo:
-```powershell
-# PowerShell:
+| # | CVE | Bug Class (CWE) | File / Function | Owner |
+|---:|---|---|---|---|
+| 1 | `CVE-2018-1152` | Divide-by-Zero (`CWE-369`) | `rdbmp.c` (`start_input_bmp`) | TV2 (API), TV3, TV4 |
+| 2 | `CVE-2018-20330` | Integer Overflow (`CWE-190`) | `turbojpeg.c` (`tjLoadImage`) | TV2 (API), TV3, TV4 |
+| 3 | `CVE-2020-17541` | Stack Buffer Overflow (`CWE-121`) | `jchuff.c` (`encode_one_block`) | TV1 (CLI `jpegtran`), TV3 |
+| 4 | `CVE-2020-35538` | NULL Pointer Dereference (`CWE-476`) | `jdapistd.c` (`jpeg_skip_scanlines`) | TV2 (API), TV3 |
+| 5 | `CVE-2018-11813` | Infinite EOF Loop / DoS (`CWE-835`) | `rdtarga.c` (`read_non_rle_pixel`) | TV1 (CLI `cjpeg -targa`), TV3 |
+| 6 | `CVE-2018-14498` | Heap Buffer Over-read (`CWE-125`) | `rdbmp.c` (`get_8bit_row`) | TV1 (CLI `cjpeg`), TV3, TV4 |
+| 7 | `CVE-2018-19664` | Heap Buffer Over-read (`CWE-125`) | `wrbmp.c` (`put_pixel_rows`) | TV1 (CLI `djpeg`), TV3 |
+| 8 | `CVE-2020-13790` | Heap Buffer Over-read (`CWE-125`) | `rdppm.c` (`get_rgb_row`) | TV1 (CLI `cjpeg`), TV2, TV3, TV4 |
+| 9 | `CVE-2021-46822` | Heap Buffer Overflow WRITE (`CWE-787`) | `rdppm.c` (`get_word_rgb_row`) | TV2 (API `tjLoadImage`), TV3, TV4 |
+
+---
+
+## 2. Team Roles, Branches & Guides
+
+| Member | Role | Branch | Tools | Guide & TODO |
+|---|---|---|---|---|
+| **Hải (TV1)** | CLI Fuzzing & Baseline | `tv1-cli-fuzzing` | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [TV1_README.md](TV1_README.md) · [TV1_TODO.md](TV1_TODO.md) |
+| **Linh (TV2)** | API Fuzzing & Fuzzer Comparison | `tv2-api-fuzzing` | AFL++ vs HonggFuzz (Persistent Mode), `llvm-cov` (`-O0`) | [tv2/README.md](tv2/README.md) · [tv2/TV2_TODO.md](tv2/TV2_TODO.md) |
+| **Cường (TV3)** | Full-Repo Static Analysis | `static-analysis` | Cppcheck 2.13.0, Clang Static Analyzer (`scan-build`) | [static/STATIC_REPORT.md](static/STATIC_REPORT.md) |
+| **Huy (TV4)** | Bounded Model Checking & Bonus | `tv4-model-checking` | ESBMC, CBMC (`--unwind 8`), Bug Injection & CVE Patching | [tv4/README.md](tv4/README.md) · [tv4/TV4_TODO.md](tv4/TV4_TODO.md) |
+
+---
+
+## 3. Quick Start per Role (Docker)
+
+### TV1 — CLI Fuzzing (`tv1-cli-fuzzing`)
+```bash
 docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
-docker run -it --rm -v "${PWD}:/workspace" --name tv1_fuzz libjpeg-fuzz-env bash
-```
-*(Nếu chạy trên WSL2, nhớ chạy `echo core | sudo tee /proc/sys/kernel/core_pattern` ngoài host trước).*
-
-### Bước 2: Build 5 biến thể binary (`cjpeg`, `djpeg`, `jpegtran`) + Sinh Seed & Verify 5 PoCs
-Bên trong container (`/workspace`):
-```bash
-chmod +x scripts/*.sh scripts/*.py
-./scripts/build_asan.sh
-./scripts/generate_seeds.sh
-./scripts/verify_baseline.sh
-```
-Kiểm tra output bảng verify và các file log trong `results/poc_verify_logs/` (`v1.5.90` phải nổ ASan hoặc timeout 3s, `v2.1.5.1` phải sạch).
-
-### Bước 3: Chạy AFL++ & Đo `llvm-cov` (`-O0`) theo schema CSV chung
-```bash
-# Chạy tuần tự hoặc phân chia theo target:
-./scripts/run_fuzz_and_cov.sh cjpeg unguided 5
+docker run -it --rm -v "$(pwd):/workspace" libjpeg-fuzz-env bash
+# Inside container:
+./scripts/build_asan.sh && ./scripts/generate_seeds.sh && ./scripts/verify_baseline.sh
 ./scripts/run_fuzz_and_cov.sh cjpeg near_poc 5
-./scripts/run_fuzz_and_cov.sh cjpeg_targa near_poc 3
-./scripts/run_fuzz_and_cov.sh djpeg unguided 4
-./scripts/run_fuzz_and_cov.sh jpegtran unguided 4
 ```
-Kết quả coverage tự động ghi về `results/cli_coverage.csv` theo đúng format chung với TV2 (`time_hour,tool,target,mode,execs_per_sec,line_cov_pct,region_cov_pct,branch_cov_pct,crashes_found,hangs_found`).
 
-### Bước 4: Triage Crashes & Hangs
+### TV2 — API Fuzzing (`tv2-api-fuzzing`)
 ```bash
-python3 scripts/triage_crashes.py --target cjpeg --crashes-dir results/out_cjpeg_near_poc/default/crashes
-python3 scripts/triage_crashes.py --target cjpeg_targa --crashes-dir results/out_cjpeg_targa_near_poc/default/hangs
-python3 scripts/triage_crashes.py --target djpeg --crashes-dir results/out_djpeg_unguided/default/crashes
-python3 scripts/triage_crashes.py --target jpegtran --crashes-dir results/out_jpegtran_unguided/default/crashes
+docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+docker build -t libjpeg-tv2-env -f docker/Dockerfile.tv2 .
+docker run -it --rm -v "$(pwd):/workspace" libjpeg-tv2-env bash
+# Inside container:
+python3 tv2/scripts/generate_tv2_seeds_and_pocs.py && ./tv2/scripts/build_tv2.sh && ./tv2/scripts/verify_api_cves.sh
+./tv2/scripts/run_campaign_and_cov.sh afl tjloadimage 6
+```
+
+### TV3 — Static Analysis (`static-analysis`)
+```bash
+docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+docker build -t libjpeg-static-env -f docker/Dockerfile.static .
+docker run -it --rm -v "$(pwd):/workspace" libjpeg-static-env bash
+# Inside container:
+./static/run_static.sh && python3 static/parse_results.py && python3 static/apply_triage.py
+```
+
+### TV4 — Model Checking & Bonus (`tv4-model-checking`)
+```bash
+docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+docker build -t libjpeg-tv4-env -f docker/Dockerfile.tv4 .
+docker run -it --rm -v "$(pwd):/workspace" libjpeg-tv4-env bash
+# Inside container:
+./tv4/scripts/run_bmc.sh
+python3 tv4/bonus/inject_bugs.py
+./tv4/bonus/patch_cve_2018_14498.sh
 ```
