@@ -1,0 +1,17 @@
+time_hour,tool,target,mode,execs_per_sec,line_cov_pct,region_cov_pct,branch_cov_pct,crashes_found,hangs_found
+1,afl,tjloadimage,persistent,3200.56,6.42,4.64,4.76,1,11
+1,afl,skip_scanlines,persistent,1661.24,37.77,36.97,42.17,28,53
+2,afl,tjloadimage,persistent,2610.84,6.42,4.64,4.76,1,11
+2,afl,skip_scanlines,persistent,1539.70,41.20,44.61,53.39,42,81
+3,afl,tjloadimage,persistent,2305.88,6.42,4.64,4.76,1,11
+3,afl,skip_scanlines,persistent,1403.95,41.19,45.14,54.07,49,101
+4,afl,tjloadimage,persistent,2373.75,6.42,4.64,4.76,1,11
+4,afl,skip_scanlines,persistent,1339.60,41.87,45.68,54.70,94,126
+1,hfuzz,tjloadimage,persistent,0,6.08,4.43,4.47,1713,0
+1,hfuzz,skip_scanlines,persistent,0,16.18,17.78,19.02,1164,0
+2,hfuzz,tjloadimage,persistent,0,6.08,4.43,4.47,3481,0
+2,hfuzz,skip_scanlines,persistent,0,16.18,17.78,19.02,2316,0
+3,hfuzz,tjloadimage,persistent,0,6.08,4.43,4.47,5232,0
+3,hfuzz,skip_scanlines,persistent,0,18.80,19.67,21.23,3370,0
+4,hfuzz,tjloadimage,persistent,0,6.08,4.43,4.47,7100,0
+4,hfuzz,skip_scanlines,persistent,0,18.84,20.01,22.04,4312,0

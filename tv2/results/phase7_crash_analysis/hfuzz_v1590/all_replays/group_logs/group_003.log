@@ -1,0 +1,9 @@
+TARGET=tjloadimage
+MODE=gray
+COUNT=228
+SIGNATURE=NO_ERROR
+REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.5561e97ed313.STACK.d7a2f0c45.CODE.0.ADDR.761aa47e0318.INSTR.mov____%rbx,%rdi.fuzz
+
+
+[+] Calling tjLoadImage(pixelFormat=6) on /home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.5561e97ed313.STACK.d7a2f0c45.CODE.0.ADDR.761aa47e0318.INSTR.mov____%rbx,%rdi.fuzz
+[+] Loaded: 4 x 4, pixelFormat=6
