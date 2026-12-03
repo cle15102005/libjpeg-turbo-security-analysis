@@ -1,0 +1,65 @@
+TARGET=tjloadimage
+MODE=rgb
+COUNT=1
+SIGNATURE=ASAN | ==10159==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6e8e680e0194 at pc 0x56affd659d38 bp 0x7ffe1e30fc50 sp 0x7ffe1e30fc48 | #0 ADDR  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+ADDR) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a) | #1 ADDR  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+ADDR) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a) | #2 ADDR  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+ADDR) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.60eeb9905303.STACK.d7a2f0c45.CODE.0.ADDR.73c8448e3c14.INSTR.mov____%r14,%rdi.fuzz
+
+
+[+] Calling tjLoadImage(pixelFormat=0) on /home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.60eeb9905303.STACK.d7a2f0c45.CODE.0.ADDR.73c8448e3c14.INSTR.mov____%r14,%rdi.fuzz
+=================================================================
+==28489==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x77364c8e0194 at pc 0x624f7beeed38 bp 0x7ffe35c65150 sp 0x7ffe35c65148
+READ of size 1 at 0x77364c8e0194 thread T0
+==28489==WARNING: invalid path to external symbolizer!
+==28489==WARNING: Failed to use and restart external symbolizer!
+    #0 0x624f7beeed37  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2fad37) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #1 0x624f7beb0a27  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2bca27) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #2 0x624f7be81ba9  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x28dba9) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #3 0x7a164d42a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x7a164d42a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x624f7bd99404  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x1a5404) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+
+0x77364c8e0194 is located 69 bytes after 271-byte region [0x77364c8e0040,0x77364c8e014f)
+allocated by thread T0 here:
+    #0 0x624f7be3d0f8  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2490f8) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #1 0x624f7c05a257  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x466257) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #2 0x624f7c05abc2  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x466bc2) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #3 0x624f7bee2bc4  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2eebc4) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #4 0x624f7beb0585  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2bc585) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #5 0x624f7be81ba9  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x28dba9) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #6 0x7a164d42a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x7a164d42a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x624f7bd99404  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x1a5404) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2fad37) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a) 
+Shadow bytes around the buggy address:
+  0x77364c8dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77364c8dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77364c8e0000: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x77364c8e0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x77364c8e0100: 00 00 00 00 00 00 00 00 00 07 fa fa fa fa fa fa
+=>0x77364c8e0180: fa fa[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77364c8e0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77364c8e0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77364c8e0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77364c8e0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x77364c8e0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==28489==ABORTING

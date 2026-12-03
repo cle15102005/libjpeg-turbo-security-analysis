@@ -1,0 +1,9 @@
+TARGET=tjloadimage
+MODE=gray
+COUNT=6682
+SIGNATURE=APP | [-] tjLoadImage returned NULL: Bogus input colorspace
+REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.5555ac357313.STACK.d7a2f0c45.CODE.0.ADDR.75366d4e02f3.INSTR.mov____%rbx,%rdi.fuzz
+
+
+[+] Calling tjLoadImage(pixelFormat=6) on /home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.5555ac357313.STACK.d7a2f0c45.CODE.0.ADDR.75366d4e02f3.INSTR.mov____%rbx,%rdi.fuzz
+[-] tjLoadImage returned NULL: Bogus input colorspace

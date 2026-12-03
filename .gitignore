@@ -28,3 +28,4 @@ tv2/results/**/HF.sanitizer.log.*
 tv2/results/**/SIGABRT*.fuzz
 tv2/results/**/HONGGFUZZ.REPORT.TXT
 tv2/results/**/*.pid
+tv2/results/phase6_hfuzz/*/workspace/
