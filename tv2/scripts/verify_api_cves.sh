@@ -74,7 +74,7 @@ for version in v1590 v2151; do
         repro_tjloadimage "${POC_DIR}/poc_cve_2021_46822.ppm" gray
 
     run_case "$version" "CVE-2020-35538" \
-        repro_skip_scanlines "${TV2_DIR}/seeds/jpeg/testorig.jpg" 1
+        repro_skip_scanlines "${POC_DIR}/poc_cve_2020_35538.jpg" 1
 done
 
 echo

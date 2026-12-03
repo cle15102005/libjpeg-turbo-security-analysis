@@ -14,6 +14,13 @@ BUILD_DIR="${TV2_DIR}/build/v1590"
 RESULTS_DIR="${TV2_DIR}/results"
 CSV_FILE="${RESULTS_DIR}/coverage/api_coverage.csv"
 
+LLVM_PROFDATA_BIN="$(command -v llvm-profdata || command -v llvm-profdata-20 || command -v llvm-profdata-18 || command -v llvm-profdata-16 || true)"
+LLVM_COV_BIN="$(command -v llvm-cov || command -v llvm-cov-20 || command -v llvm-cov-18 || command -v llvm-cov-16 || true)"
+if [ -z "${LLVM_PROFDATA_BIN}" ] || [ -z "${LLVM_COV_BIN}" ]; then
+    echo "[!] Missing llvm-profdata or llvm-cov in PATH" >&2
+    exit 1
+fi
+
 case "${TARGET}" in
     tjloadimage) SEED_DIR="${TV2_DIR}/seeds/safe" ;;
     skip_scanlines) SEED_DIR="${TV2_DIR}/seeds/jpeg" ;;
@@ -141,10 +148,10 @@ measure_hour() {
 
     local line_cov="0.00" region_cov="0.00" branch_cov="0.00"
     if compgen -G "${prof_dir}/*.profraw" >/dev/null; then
-        llvm-profdata merge -sparse "${prof_dir}"/*.profraw \
+        "${LLVM_PROFDATA_BIN}" merge -sparse "${prof_dir}"/*.profraw \
             -o "${prof_dir}/merged.profdata"
         local summary
-        summary=$(llvm-cov report "${COV_BIN}" \
+        summary=$("${LLVM_COV_BIN}" report "${COV_BIN}" \
             -instr-profile="${prof_dir}/merged.profdata" | tail -n 1)
         region_cov=$(echo "${summary}" | awk '{for(i=1;i<=NF;i++) if($i~/%/) {print $i; exit}}' | tr -d '%')
         line_cov=$(echo "${summary}" | awk '{c=0; for(i=1;i<=NF;i++) if($i~/%/) {c++; if(c==3) {print $i; exit}}}' | tr -d '%')

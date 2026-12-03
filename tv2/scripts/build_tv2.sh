@@ -81,7 +81,7 @@ build_version() {
         make -j"$(nproc)" turbojpeg-static jpeg-static
     )
 
-    local HINC="-I$SRC -I$H -I$HFUZZ_DIR/libhfuzz"
+    local HINC="-I$SRC -I$H -I$HFUZZ_DIR/libhfuzz -I$HFUZZ_DIR/includes"
     local HFLAGS="-DUSE_HONGGFUZZ -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1"
     hfuzz-clang $HFLAGS $HINC "$HARNESS_DIR/persistent_harness.c" \
         "$H/libturbojpeg.a" -lm -o "$OUT/hfuzz_tjloadimage"
