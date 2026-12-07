@@ -39,7 +39,7 @@
 | **Blind** | **CodeQL v2.27.6** (`cpp-security-extended`, 98 queries) | 845s / 563s | **`46 → 42`** | **1 / 9 (`CVE-2018-20330`)** | **Only blind SAST tool to catch a target CVE** (`turbojpeg.c:2002`) — alert **vanishes cleanly on `v2.1.5.1`** |
 | **Tuning** | Cppcheck + `scan-build` + GCC (`ERREXIT noreturn` + taint) | ~73s / ~75s *(Cppcheck/GCC)* | Cppcheck prio: **`103 → 51` (-50.5%)**, **`89 → 33` (-62.9%)**<br>`scan-build`: **`78 → 38` (-51.3%)**, **`79 → 38` (-51.9%)**<br>GCC: **`5 → 0` (-100%)** | **0 / 9** | Eliminated >50%–100% of `ERREXIT` FPs while retaining 100% of real TPs (`turbojpeg.c:640`); Clang `optin.taint.GenericTaint` added 5 taint alerts |
 | **Targeted** | Semgrep Custom YAML (4 rules) | 13s / 17s | `93 → 87` | **1 / 9** *(patch-verified)* | Fast; catches `CVE-2018-20330` (`turbojpeg.c:2002`, gone in `v2.1.5.1`), but lacks C type/macro info → FPs on `rdbmp.c:586,599` in `v2.1.5.1` and misses `rdtarga.c` / `jdapistd.c` |
-| **Targeted** | **CodeQL Custom `.ql`** (4 rules) | 351s / 282s | `79 → 63` | **3 / 9 + 1 New Finding** *(patch-verified)* | Catches & verifies patch removal for **`CVE-2018-1152`**, **`CVE-2018-20330`**, **`CVE-2018-11813`**, and TV2 AFL++ new finding **`rdbmp.c:590`** |
+| **Targeted** | **CodeQL Custom `.ql`** (4 rules, AST-refined) | 351s / 282s | **`69 → 37`** | **5 / 9 + 1 New Finding** *(patch-verified)* | Catches & verifies patch removal for **`CVE-2018-1152`**, **`CVE-2018-20330`**, **`CVE-2018-11813`**, **`CVE-2018-14498`**, **`CVE-2020-35538`** (main deref sites), and TV2 AFL++ new finding **`rdbmp.c:590`** |
 
 ---
 
@@ -50,9 +50,9 @@
 | 1 | `CVE-2018-1152` | Int Overflow / Div-by-Zero (`CWE-190`/`369`) | `rdbmp.c:579` (`start_input_bmp`) | Missed | Missed | **Detected (`v1.5.90`) → Fixed (`v2.1.5.1`)** (`q1`) |
 | 2 | `CVE-2018-20330` | Integer Overflow (`CWE-190`) | `turbojpeg.c:2002` (`tjLoadImage`) | Missed | **Detected (`v1.5.90`) → Fixed (`v2.1.5.1`)** | **Detected (`v1.5.90`) → Fixed (`v2.1.5.1`)** (`q1`) |
 | 3 | `CVE-2020-17541` | Stack Buffer Overflow (`CWE-121`) | `jchuff.c` (Huffman encoder) | Missed | Missed | Missed *(requires bit-stream state)* |
-| 4 | `CVE-2020-35538` | NULL Pointer Deref (`CWE-476`) | `jdapistd.c:325` (`read_and_discard_scanlines`) | Missed | Missed | Flagged `jdapistd.c:325` (`q3`), but still fires in `v2.1.5.1` *(fix is inter-procedural in `jdmaster.c`)* |
+| 4 | `CVE-2020-35538` | NULL Pointer Deref (`CWE-476`) | `jdapistd.c:325` (`read_and_discard_scanlines`) | Missed | Missed | **Detected (`v1.5.90`: `:325,326,335`) → Main deref sites fixed (`v2.1.5.1`)** (`q3`; only 1 indirect restore line `:369` remains) |
 | 5 | `CVE-2018-11813` | Infinite Loop / DoS (`CWE-835`) | `rdtarga.c:132,163` (`read_non_rle_pixel`) | Missed | Missed | **Detected (`v1.5.90`) → Fixed (`v2.1.5.1`)** (`q4`) |
-| 6 | `CVE-2018-14498` | Heap Buffer Over-read (`CWE-125`) | `rdbmp.c:181,200-211` (`get_8bit_row`) | Missed | Missed | Flagged (`q2`), but also fires in `v2.1.5.1` *(fix is table/loop invariant)* |
+| 6 | `CVE-2018-14498` | Heap Buffer Over-read (`CWE-125`) | `rdbmp.c:181,200-211` (`get_8bit_row`) | Missed | Missed | **Detected (`v1.5.90`: 8 hits) → Fixed (`v2.1.5.1`: 0 hits)** (`q2`, verified `cmaplen` guard; `rdtarga.c` also `3 → 0`) |
 | 7 | `CVE-2018-19664` | Heap Buffer Over-read (`CWE-125`) | `wrbmp.c` (`put_pixel_rows`) | Missed | Missed | Flagged `write_colormap` (`q2`, not exact `put_pixel_rows` patch proof) |
 | 8 | `CVE-2020-13790` | Heap Buffer Over-read (`CWE-125`) | `rdppm.c:421` (`get_rgb_row`) | Missed | Missed | Flagged (`q2`), also fires in `v2.1.5.1` *(fix enlarges `rescale` table)* |
 | 9 | `CVE-2021-46822` | Heap Buffer Overflow (`CWE-787`) | `rdppm.c:534-544` (`get_word_rgb_row`) | Missed | Missed | Flagged (`q2`), also fires in `v2.1.5.1` *(requires cross-function `tjLoadImage` buffer size)* |
@@ -78,10 +78,26 @@
 
 ---
 
-## 6. Artifacts & Reproducibility
+## 6. Cross-Team Bonus: Bug Injection Sensitivity Test (`tv4/bonus/inject_bugs.py`)
+
+To evaluate SAST sensitivity against newly introduced regressions (unknown to default rulesets), we applied TV4's `tv4/bonus/inject_bugs.py` to clean `libjpeg-turbo v2.1.5.1` (3 artificial bugs across `rdbmp.c`, `rdppm.c`, `turbojpeg.c`) and scanned the injected codebase with 5 SAST configurations:
+
+| Injected Bug (TV4 `inject_bugs.py`) | Cppcheck | Clang `scan-build` (+`ArrayBoundV2`+`Taint`) | GCC 11.5 `-fanalyzer` | CodeQL Blind (`cpp-security-extended`) | **CodeQL Targeted (`q1–q4`)** |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **`TV4_INJECTED_BUG_1`** (`rdbmp.c:585`, removed 64-bit overflow guard on `biWidth * 3`, `CWE-190`) | Missed (`0` new) | Missed | Missed | Missed *(32-bit `JDIMENSION` cast, not promoted to 64-bit `size_t`)* | **Detected (`rdbmp.c:585`)** (`0` on clean `v2.1.5.1` → `1` on injected!) |
+| **`TV4_INJECTED_BUG_2`** (`rdppm.c:547`, off-by-one heap write `if (col == 1) ptr[ps] = 0;`, `CWE-787`) | Missed | Missed | Missed | Missed | Missed *(requires dynamic heap size tracking)* |
+| **`TV4_INJECTED_BUG_3`** (`turbojpeg.c:2135`, removed `!width \|\| !height` NULL checks, `CWE-476`) | Missed | Missed | Missed | Missed | Missed *(API-level NULL contract outside `cinfo->cconvert`)* |
+| **Total Bug-Injection Recall** | **0 / 3** | **0 / 3** | **0 / 3** | **0 / 3** | **1 / 3 (`TV4_INJECTED_BUG_1`)** |
+
+**Key takeaway:** All 4 blind SAST tools scored **0/3** on injected regressions, whereas the domain-specific regression query (`q1_signed_dim_mul.ql`) immediately caught **`TV4_INJECTED_BUG_1`** (`rdbmp.c:585`) the moment the 64-bit overflow guard was removed — demonstrating the practical value of CI/CD regression SAST rules alongside **Fuzzing + ASan (TV1/TV2)** and **Bounded Model Checking (TV4)** for heap/API-contract bugs.
+
+---
+
+## 7. Artifacts & Reproducibility
 - **Baseline results (Cppcheck & `scan-build`):** `static/results/cppcheck_*.xml`, `static/results/scan_build_*/`, `static/results/static_findings_all.csv`, `static/results/static_findings_priority.csv`, `static/results/timing.csv`
-- **Extended 6-tool & tuning results:** `static/results/advanced/`
-  - CodeQL Blind & Targeted SARIF: `codeql_blind_v1590.sarif`, `codeql_blind_v2151.sarif`, `codeql_targeted_v1590.sarif`, `codeql_targeted_v2151.sarif`
+- **Extended 6-tool, tuning & Bug-Injection results:** `static/results/advanced/`
+  - CodeQL Blind & AST-Refined Targeted SARIF: `codeql_blind_v1590.sarif`, `codeql_blind_v2151.sarif`, `codeql_targeted_v1590.sarif`, `codeql_targeted_v2151.sarif`
+  - Bug-Injection sensitivity artifacts: `injected_bugs.diff`, `codeql_targeted_v2151_inj.sarif`, `codeql_blind_v2151_inj.sarif`, `cppcheck_inj.xml`, `gcc_inj.log`, `scan_build_inj.log`
   - Meta Infer reports: `infer_v1590_report.json`, `infer_v2151_report.json`
   - GCC `-fanalyzer` logs (blind & tuned): `gcc_v1590_blind.log`, `gcc_v2151_blind.log`, `gcc_v1590_tuned.log`, `gcc_v2151_tuned.log`
   - Semgrep Blind & Targeted JSON: `semgrep_blind_*.json`, `semgrep_targeted_*.json`

@@ -1,6 +1,6 @@
 /**
  * @name Unguarded cinfo->cconvert dereference during scanline skipping (CVE-2020-35538 pattern)
- * @description Detects dereference of cinfo->cconvert inside scanline-skipping functions without a NULL check.
+ * @description Detects dereference of cinfo->cconvert inside scanline-skipping functions without a dominating NULL check.
  * @kind problem
  * @problem.severity error
  * @id cpp/libjpeg-null-cconvert-deref
@@ -13,11 +13,15 @@ where
   f.getFile().getBaseName() = "jdapistd.c" and
   cconv = deref.getQualifier() and
   cconv.getTarget().getName() = "cconvert" and
-  not exists(IfStmt guard |
+  not exists(IfStmt guard, FieldAccess check |
     guard.getEnclosingFunction() = f and
-    guard.getLocation().getStartLine() < deref.getLocation().getStartLine() and
-    guard.getCondition().toString().regexpMatch(".*(cconvert|raw_data_out).*")
+    guard.getCondition().getAChild*() = check and
+    check.getTarget().getName() = "cconvert" and
+    (
+      deref.getEnclosingStmt().getParent*() = guard.getThen() or
+      deref.getParent*() = guard.getCondition()
+    )
   )
 select deref,
   "Dereference of 'cinfo->cconvert' (" + deref.toString() + ") in " + f.getName() +
-    "() without prior NULL check (CVE-2020-35538 / CWE-476)."
+    "() without dominating NULL check (CVE-2020-35538 / CWE-476)."
