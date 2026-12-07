@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # TV2 Phase 6: v1.5.90 API fuzzing + hourly LLVM coverage.
-# Usage: ./tv2/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|skip_scanlines> <hours>
+# Usage: ./tv2/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>
 
 set -euo pipefail
 
-FUZZER="${1:?Usage: $0 <afl|hfuzz> <tjloadimage|skip_scanlines> <hours>}"
-TARGET="${2:?Usage: $0 <afl|hfuzz> <tjloadimage|skip_scanlines> <hours>}"
+FUZZER="${1:?Usage: $0 <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>}"
+TARGET="${2:?Usage: $0 <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>}"
 HOURS="${3:?Please specify campaign duration in hours}"
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
@@ -23,10 +23,11 @@ fi
 
 case "${TARGET}" in
     tjloadimage) SEED_DIR="${TV2_DIR}/seeds/safe" ;;
+    tjdecompress2) SEED_DIR="${TV2_DIR}/seeds/jpeg" ;;
     skip_scanlines) SEED_DIR="${TV2_DIR}/seeds/jpeg" ;;
     *)
         echo "[!] Unsupported target: ${TARGET}"
-        echo "[!] TV2 campaign targets: tjloadimage, skip_scanlines"
+        echo "[!] TV2 campaign targets: tjloadimage, tjdecompress2, skip_scanlines"
         exit 1
         ;;
 esac
