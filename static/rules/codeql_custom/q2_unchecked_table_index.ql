@@ -14,12 +14,13 @@ where
   ae.getFile().getBaseName().regexpMatch("(rdbmp|rdppm|wrbmp|rdtarga)\\.c") and
   base = ae.getArrayBase() and
   base.toString().regexpMatch(".*(colormap|rescale).*") and
-  not exists(RelationalOperation cmp |
+  not exists(RelationalOperation cmp, VariableAccess v |
     cmp.getEnclosingFunction() = f and
     cmp.getLocation().getStartLine() < ae.getLocation().getStartLine() and
-    cmp.toString().regexpMatch(".*(cmap_length|maxval|actual_number_of_colors|255|65535).*")
+    cmp.getAnOperand().getAChild*() = v and
+    v.getTarget().getName().regexpMatch("(?i).*(cmaplen|cmap_length|maxval|actual_number_of_colors).*")
   ) and
-  not f.getName().regexpMatch(".*(init|start|read_colormap).*")
+  not f.getName().regexpMatch(".*(init|start|read_colormap|write_colormap).*")
 select ae,
   "Lookup table access '" + ae.toString() + "' in " + f.getName() +
-    "() lacks an explicit upper-bound check against colormap/maxval (potential CWE-125 / CWE-787)."
+    "() lacks an explicit upper-bound check against cmaplen/maxval (potential CWE-125 / CWE-787)."
