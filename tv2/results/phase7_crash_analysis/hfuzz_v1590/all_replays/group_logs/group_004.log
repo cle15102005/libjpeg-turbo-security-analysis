@@ -1,9 +1,0 @@
-TARGET=tjloadimage
-MODE=rgb
-COUNT=35
-SIGNATURE=APP | [-] tjLoadImage returned NULL: Bogus message code 1015
-REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.557519d0542e.STACK.d7a2f0c45.CODE.0.ADDR.6d7c346e69bf.INSTR.call___0xfffffffffff185e2.fuzz
-
-
-[+] Calling tjLoadImage(pixelFormat=0) on /home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.557519d0542e.STACK.d7a2f0c45.CODE.0.ADDR.6d7c346e69bf.INSTR.call___0xfffffffffff185e2.fuzz
-[-] tjLoadImage returned NULL: Bogus message code 1015

@@ -1,9 +1,0 @@
-Corrupt JPEG data: 2 extraneous bytes before marker 0xdb
-[+] Decompressing 227x149 with do_fancy_upsampling=FALSE, skip_lines=1
-/workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36: runtime error: member access within null pointer of type 'struct jpeg_color_deconverter'
-SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36 
-AddressSanitizer:DEADLYSIGNAL
-=================================================================
-==17268==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x5f6aa5c7ada6 bp 0x7fffd11e5e10 sp 0x7fffd11e5dc0 T0)
-==17268==The signal is caused by a READ memory access.
-==17268==Hint: address points to the zero page.
