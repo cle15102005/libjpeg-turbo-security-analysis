@@ -68,15 +68,17 @@ All analyzed crash inputs were replayed against `v1.5.90` and `v2.1.5.1`. Findin
 
 1. **BMP row-width signed integer overflow** (`biWidth * 4` at `rdbmp.c:590`, AFL++ on `tjLoadImage`, crash `id:000000`).
 
-## 5. CVE Test Scope
+## 5. CVE Test Scope & Baseline PoC Verification (`verify_api_cves.sh`)
 
-| CVE | Target API | Fuzzing Result | Targeted Baseline PoC (`tv2/seeds/poc_targeted/`) |
-| --- | --- | --- | --- |
-| CVE-2018-1152 | `tjLoadImage()` | Not observed in 4h fuzzing | `poc_cve_2018_1152.bmp` (via `verify_api_cves.sh`) |
-| CVE-2018-20330 | `tjLoadImage()` | **Matched** (AFL++) | `poc_cve_2018_20330.bmp` |
-| CVE-2021-46822 | `tjLoadImage()` | **Matched** (Honggfuzz) | `poc_cve_2021_46822.ppm` |
-| CVE-2020-35538 | `jpeg_skip_scanlines()` | **Matched** (AFL++ & Honggfuzz) | `poc_cve_2020_35538.jpg` |
-| CVE-2018-14498 | `tjLoadImage()` (BMP) | **Additionally matched** (Honggfuzz) | — |
+All 4 targeted TV2 API CVEs were deterministically verified against `v1.5.90` and `v2.1.5.1` using `./tv2/scripts/verify_api_cves.sh` (logs saved in `tv2/results/poc_verify_logs/`):
+
+| CVE | Target API | Fuzzing Result | Baseline PoC (`v1.5.90`) | Baseline PoC (`v2.1.5.1`) |
+| --- | --- | --- | --- | --- |
+| CVE-2018-1152 | `tjLoadImage()` | Not observed in 4h fuzzing | **SANITIZER_REPORTED** (`rdbmp.c:579:38`, UBSan signed int overflow `1073741824 * 3`) | **Clean** (`NONZERO_EXIT`, rejected `Insufficient memory (case 7)`) |
+| CVE-2018-20330 | `tjLoadImage()` | **Matched** (AFL++) | **SANITIZER_REPORTED** (`turbojpeg.c:2002:47`, UBSan signed int overflow `262144 * 16385`) | **Clean** (`NONZERO_EXIT`, rejected `Premature end of input file`) |
+| CVE-2021-46822 | `tjLoadImage()` | **Matched** (Honggfuzz) | **SANITIZER_REPORTED** (`rdppm.c:550:12`, ASan `heap-buffer-overflow` in `get_word_rgb_row`) | **Clean** (`NONZERO_EXIT`, rejected `Bogus input colorspace`) |
+| CVE-2020-35538 | `jpeg_skip_scanlines()` | **Matched** (AFL++ & Honggfuzz) | **SANITIZER_REPORTED** (`jdapistd.c:325:36`, UBSan NULL deref + ASan SEGV in `read_and_discard_scanlines`) | **Clean** (`CLEAN_EXIT`, exit code `0`) |
+| CVE-2018-14498 | `tjLoadImage()` (BMP) | **Additionally matched** (Honggfuzz) | — *(bonus BMP CVE outside 4-CVE baseline script)* | — |
 
 ## 6. Reproducibility & Evidence
 
@@ -98,6 +100,7 @@ docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env \
 ```
 
 ### Committed Artifacts
+- Baseline PoC verification logs (4/4 API CVEs, `v1.5.90` vs `v2.1.5.1`): `tv2/results/poc_verify_logs/`
 - Unified hourly coverage CSV (all 3 API targets): `tv2/results/coverage/api_coverage.csv`
 - `tjDecompress2` 6h breakdown & timeout triage: `tv2/results/tjdecompress2_cuong_summary.md` (`tv2/results/coverage/api_coverage_tjdecompress2.csv`)
 - AFL++ crash analysis & logs:
