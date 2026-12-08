@@ -28,18 +28,18 @@ Comparative empirical study across **Dynamic Fuzzing** (CLI & API), **Rule-based
 
 ## 2. Team Roles, Branches & Guides
 
-| Member | Role | Branch | Tools | Guide & TODO |
+| Member | Role | Branch | Tools | Guide & Report |
 |---|---|---|---|---|
-| **Hải (TV1)** | CLI Fuzzing & Baseline | `tv1-cli-fuzzing` | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [TV1_README.md](TV1_README.md) · [TV1_TODO.md](TV1_TODO.md) |
-| **Linh (TV2)** | API Fuzzing & Fuzzer Comparison | `tv2-api-fuzzing` | AFL++ vs HonggFuzz (Persistent Mode), `llvm-cov` (`-O0`) | [tv2/README.md](tv2/README.md) · [tv2/TV2_TODO.md](tv2/TV2_TODO.md) |
-| **Cường (TV3)** | Full-Repo Static Analysis | `static-analysis` | Cppcheck 2.13.0, Clang Static Analyzer (`scan-build`) | [static/STATIC_REPORT.md](static/STATIC_REPORT.md) |
-| **Huy (TV4)** | Bounded Model Checking & Bonus | `tv4-model-checking` | ESBMC, CBMC (`--unwind 8`), Bug Injection & CVE Patching | [tv4/README.md](tv4/README.md) · [tv4/TV4_TODO.md](tv4/TV4_TODO.md) |
+| **Hải (TV1)** | CLI Fuzzing & Baseline | `cli-fuzzing` | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [TV1_README.md](TV1_README.md) · [TV1_TODO.md](TV1_TODO.md) |
+| **Linh (TV2)** | API Fuzzing & Fuzzer Comparison | `api-fuzzing` | AFL++ vs HonggFuzz (Persistent Mode), `llvm-cov` (`-O0`) | [tv2/README.md](tv2/README.md) · [tv2/results/FINAL_REPORT_TV2.md](tv2/results/FINAL_REPORT_TV2.md) |
+| **Cường (TV3)** | Full-Repo Static Analysis | `static-analysis` | Cppcheck, Clang `scan-build`, Meta Infer, GCC `-fanalyzer`, Semgrep, CodeQL | [static/STATIC_REPORT.md](static/STATIC_REPORT.md) |
+| **Huy (TV4)** | Bounded Model Checking & Bonus | `model-checking` | ESBMC, CBMC (`--unwind 8`), Bug Injection & CVE Patching | [tv4/README.md](tv4/README.md) · [tv4/TV4_TODO.md](tv4/TV4_TODO.md) |
 
 ---
 
 ## 3. Quick Start per Role (Docker)
 
-### TV1 — CLI Fuzzing (`tv1-cli-fuzzing`)
+### TV1 — CLI Fuzzing (`cli-fuzzing`)
 ```bash
 docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
 docker run -it --rm -v "$(pwd):/workspace" libjpeg-fuzz-env bash
@@ -48,14 +48,14 @@ docker run -it --rm -v "$(pwd):/workspace" libjpeg-fuzz-env bash
 ./scripts/run_fuzz_and_cov.sh cjpeg near_poc 5
 ```
 
-### TV2 — API Fuzzing (`tv2-api-fuzzing`)
+### TV2 — API Fuzzing (`api-fuzzing`)
 ```bash
 docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
 docker build -t libjpeg-tv2-env -f docker/Dockerfile.tv2 .
 docker run -it --rm -v "$(pwd):/workspace" libjpeg-tv2-env bash
 # Inside container:
 python3 tv2/scripts/generate_tv2_seeds_and_pocs.py && ./tv2/scripts/build_tv2.sh && ./tv2/scripts/verify_api_cves.sh
-./tv2/scripts/run_campaign_and_cov.sh afl tjloadimage 6
+./tv2/scripts/run_campaign_and_cov.sh afl tjloadimage 4
 ```
 
 ### TV3 — Static Analysis (`static-analysis`)
@@ -67,7 +67,7 @@ docker run -it --rm -v "$(pwd):/workspace" libjpeg-static-env bash
 ./static/run_static.sh && python3 static/parse_results.py && python3 static/apply_triage.py
 ```
 
-### TV4 — Model Checking & Bonus (`tv4-model-checking`)
+### TV4 — Model Checking & Bonus (`model-checking`)
 ```bash
 docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
 docker build -t libjpeg-tv4-env -f docker/Dockerfile.tv4 .
