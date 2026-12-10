@@ -78,26 +78,10 @@
 
 ---
 
-## 6. Cross-Team Bonus: Bug Injection Sensitivity Test (`tv4/bonus/inject_bugs.py`)
-
-To evaluate SAST sensitivity against newly introduced regressions (unknown to default rulesets), we applied TV4's `tv4/bonus/inject_bugs.py` to clean `libjpeg-turbo v2.1.5.1` (3 artificial bugs across `rdbmp.c`, `rdppm.c`, `turbojpeg.c`) and scanned the injected codebase with 5 SAST configurations:
-
-| Injected Bug (TV4 `inject_bugs.py`) | Cppcheck | Clang `scan-build` (+`ArrayBoundV2`+`Taint`) | GCC 11.5 `-fanalyzer` | CodeQL Blind (`cpp-security-extended`) | **CodeQL Targeted (`q1–q4`)** |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| **`TV4_INJECTED_BUG_1`** (`rdbmp.c:585`, removed 64-bit overflow guard on `biWidth * 3`, `CWE-190`) | Missed (`0` new) | Missed | Missed | Missed *(32-bit `JDIMENSION` cast, not promoted to 64-bit `size_t`)* | **Detected (`rdbmp.c:585`)** (`0` on clean `v2.1.5.1` → `1` on injected!) |
-| **`TV4_INJECTED_BUG_2`** (`rdppm.c:547`, off-by-one heap write `if (col == 1) ptr[ps] = 0;`, `CWE-787`) | Missed | Missed | Missed | Missed | Missed *(requires dynamic heap size tracking)* |
-| **`TV4_INJECTED_BUG_3`** (`turbojpeg.c:2135`, removed `!width \|\| !height` NULL checks, `CWE-476`) | Missed | Missed | Missed | Missed | Missed *(API-level NULL contract outside `cinfo->cconvert`)* |
-| **Total Bug-Injection Recall** | **0 / 3** | **0 / 3** | **0 / 3** | **0 / 3** | **1 / 3 (`TV4_INJECTED_BUG_1`)** |
-
-**Key takeaway:** All 4 blind SAST tools scored **0/3** on injected regressions, whereas the domain-specific regression query (`q1_signed_dim_mul.ql`) immediately caught **`TV4_INJECTED_BUG_1`** (`rdbmp.c:585`) the moment the 64-bit overflow guard was removed — demonstrating the practical value of CI/CD regression SAST rules alongside **Fuzzing + ASan (TV1/TV2)** and **Bounded Model Checking (TV4)** for heap/API-contract bugs.
-
----
-
-## 7. Artifacts & Reproducibility
-- **Baseline results (Cppcheck & `scan-build`):** `static_analysis/results/cppcheck_*.xml`, `static_analysis/results/scan_build_*/`, `static_analysis/results/static_analysis_findings_all.csv`, `static_analysis/results/static_analysis_findings_priority.csv`, `static_analysis/results/timing.csv`
-- **Extended 6-tool, tuning & Bug-Injection results:** `static_analysis/results/advanced/`
+## 6. Artifacts & Reproducibility
+- **Baseline results (Cppcheck & `scan-build`):** `static_analysis/results/cppcheck_*.xml`, `static_analysis/results/scan_build_*/`, `static_analysis/results/static_findings_all.csv`, `static_analysis/results/static_findings_priority.csv`, `static_analysis/results/timing.csv`
+- **Extended 6-tool & tuning results:** `static_analysis/results/advanced/`
   - CodeQL Blind & AST-Refined Targeted SARIF: `codeql_blind_v1590.sarif`, `codeql_blind_v2151.sarif`, `codeql_targeted_v1590.sarif`, `codeql_targeted_v2151.sarif`
-  - Bug-Injection sensitivity artifacts: `injected_bugs.diff`, `codeql_targeted_v2151_inj.sarif`, `codeql_blind_v2151_inj.sarif`, `cppcheck_inj.xml`, `gcc_inj.log`, `scan_build_inj.log`
   - Meta Infer reports: `infer_v1590_report.json`, `infer_v2151_report.json`
   - GCC `-fanalyzer` logs (blind & tuned): `gcc_v1590_blind.log`, `gcc_v2151_blind.log`, `gcc_v1590_tuned.log`, `gcc_v2151_tuned.log`
   - Semgrep Blind & Targeted JSON: `semgrep_blind_*.json`, `semgrep_targeted_*.json`
