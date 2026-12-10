@@ -124,7 +124,6 @@ Replaying `id:000000,src:000516,time:133983,execs:193112,op:havoc,rep:4` against
 
 - **Unreached Target CVEs in CLI Fuzzing:** `CVE-2018-14498` (`rdbmp.c`), `CVE-2020-13790` (`rdppm.c`), and `CVE-2018-19664` (`wrbmp.c`) require specific header-to-payload structural constraints (e.g., colormap index bounds in 8-bit BMP, maxval scaling in PPM, or 256-color BMP quantization row widths) that AFL++ did not satisfy within 4–5 hours of CLI fork-server fuzzing.
 - **Complementary Value of Other Analysis Families:** Because CLI fuzzing excels at finding deep stateful memory bugs like `CVE-2020-17541` (`jchuff.c`) and DoS loops like `CVE-2018-11813` (`rdtarga.c`) with zero false positives, while struggling with narrow input-format preconditions, these results provide a direct empirical baseline to contrast against TV2 (in-process API fuzzing), TV3 (rule-based static analysis with Cppcheck/Clang Static Analyzer), and TV4 (bounded model checking with ESBMC/CBMC).
-- **Scope Note:** The optional Bug Injection sensitivity bonus was omitted per team coordination to focus on completing core CLI coverage, triage, and cross-tool report integration.
 
 ## 7. References
 
