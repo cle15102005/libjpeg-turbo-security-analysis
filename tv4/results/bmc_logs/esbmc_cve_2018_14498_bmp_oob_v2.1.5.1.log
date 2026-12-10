@@ -1,0 +1,43 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.106s
+GOTO program processing time: 0.003s
+Starting Bounded Model Checking
+Unwinding loop 13 iteration 1   file /workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c line 24 column 5 function main
+Unwinding loop 13 iteration 2   file /workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c line 24 column 5 function main
+Unwinding loop 13 iteration 3   file /workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c line 24 column 5 function main
+Unwinding loop 13 iteration 4   file /workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c line 24 column 5 function main
+Symex completed in: 0.002s (81 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 39 assignments)
+Generated 35 VCC(s), 23 remaining after simplification (42 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.003s
+BMC program time: 0.006s
+
+** Results:
+/workspace/tv4/harnesses/cve_2018_14498_bmp_oob.c, function main
+  PASSED       [main.assertion.1]                         line 26  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [main.null-pointer-dereference.1]          line 26  dereference failure: NULL pointer
+  PASSED       [main.heap-array-bounds-violated.1]        line 26  dereference failure: array bounds violated: heap object
+  PASSED       [main.invalidated-dynamic-object.1]        line 26  dereference failure: invalidated dynamic object
+  PASSED       [main.free-non-zero-offset.1]              line 31  Operand of free must have zero pointer offset
+  PASSED       [main.invalidated-dynamic-object-freed.1]  line 31  dereference failure: invalidated dynamic object freed
+  PASSED       [main.assertion.2]                         line 36  (unsigned int)t < biClrUsed
+  PASSED       [main.assertion.3]                         line 37  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [main.null-pointer-dereference.2]          line 37  dereference failure: NULL pointer
+  PASSED       [main.heap-array-bounds-violated.2]        line 37  dereference failure: array bounds violated: heap object
+  PASSED       [main.invalidated-dynamic-object.2]        line 37  dereference failure: invalidated dynamic object
+  PASSED       [main.free-non-zero-offset.2]              line 40  Operand of free must have zero pointer offset
+  PASSED       [main.invalidated-dynamic-object-freed.2]  line 40  dereference failure: invalidated dynamic object freed
+
+** 0 of 13 properties failed, 13 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.8.0 64-bit x86_64 linux

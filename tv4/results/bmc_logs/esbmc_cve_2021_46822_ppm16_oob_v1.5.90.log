@@ -1,0 +1,74 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.107s
+GOTO program processing time: 0.003s
+Starting Bounded Model Checking
+Unwinding loop 13 iteration 1   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 2   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 3   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 4   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 5   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 6   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Unwinding loop 13 iteration 7   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Not unwinding loop 13 iteration 8   file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 33 column 5 function main
+Symex completed in: 0.004s (298 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.001s (removed 172 assignments)
+Generated 155 VCC(s), 106 remaining after simplification (126 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.006s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 13 column 5 function main thread 0
+----------------------------------------------------
+  width = 3 (00000000 00000000 00000000 00000011)
+
+State 3 file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 27 column 5 function main thread 0
+----------------------------------------------------
+  buf_len = 3 (00000000 00000000 00000000 00000011)
+
+State 4 file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 28 column 5 function main thread 0
+----------------------------------------------------
+  row_buf = &dynamic_1_array[0]
+
+State 18 file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 34 column 9 function main thread 0
+----------------------------------------------------
+Violated property:
+  file /workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c line 34 column 9 function main
+  pos + 2U < buf_len
+  pos + 2 < buf_len
+
+
+** Results:
+/workspace/tv4/harnesses/cve_2021_46822_ppm16_oob.c, function main
+  NOT CHECKED  [main.assertion.1]                         line 33  unwinding assertion loop 13
+  FAILED       [main.assertion.2]                         line 34  pos + 2U < buf_len
+  PASSED       [main.assertion.3]                         line 35  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [main.null-pointer-dereference.1]          line 35  dereference failure: NULL pointer
+  FAILED       [main.heap-array-bounds-violated.1]        line 35  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [main.invalidated-dynamic-object.1]        line 35  dereference failure: invalidated dynamic object
+  PASSED       [main.assertion.4]                         line 36  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [main.null-pointer-dereference.2]          line 36  dereference failure: NULL pointer
+  FAILED       [main.heap-array-bounds-violated.2]        line 36  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [main.invalidated-dynamic-object.2]        line 36  dereference failure: invalidated dynamic object
+  PASSED       [main.assertion.5]                         line 37  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [main.null-pointer-dereference.3]          line 37  dereference failure: NULL pointer
+  FAILED       [main.heap-array-bounds-violated.3]        line 37  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [main.invalidated-dynamic-object.3]        line 37  dereference failure: invalidated dynamic object
+  PASSED       [main.free-non-zero-offset.1]              line 40  Operand of free must have zero pointer offset
+  NOT CHECKED  [main.invalidated-dynamic-object-freed.1]  line 40  dereference failure: invalidated dynamic object freed
+
+** 4 of 16 properties failed, 4 passed, 8 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux
