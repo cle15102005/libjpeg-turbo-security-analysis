@@ -1,0 +1,57 @@
+=== UNPATCHED v1.5.90 ===
+=================================================================
+==1196==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x70d639ee01a7 at pc 0x5848a8516c38 bp 0x7ffc7e0c2ee0 sp 0x7ffc7e0c2ed8
+READ of size 1 at 0x70d639ee01a7 thread T0
+    #0 0x5848a8516c37 in get_8bit_row /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:209:26
+    #1 0x5848a84ea7c1 in main /workspace/targets/libjpeg-turbo-1.5.90/cjpeg.c:664:21
+    #2 0x74663a9dc1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x74663a9dc28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x5848a8401e04 in _start (/workspace/tv4/build/cjpeg_v1590_orig_asan+0xd6e04) (BuildId: 74c2d74745f55350099db0a12644cb12c569415e)
+
+0x70d639ee01a7 is located 200 bytes after 79-byte region [0x70d639ee0090,0x70d639ee00df)
+allocated by thread T0 here:
+    #0 0x5848a84a5af8 in malloc (/workspace/tv4/build/cjpeg_v1590_orig_asan+0x17aaf8) (BuildId: 74c2d74745f55350099db0a12644cb12c569415e)
+    #1 0x5848a857a427 in alloc_large /workspace/targets/libjpeg-turbo-1.5.90/jmemmgr.c:391:29
+    #2 0x5848a857ad92 in alloc_sarray /workspace/targets/libjpeg-turbo-1.5.90/jmemmgr.c:475:27
+    #3 0x5848a850aad4 in start_input_bmp /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:540:24
+    #4 0x5848a84ea6d2 in main /workspace/targets/libjpeg-turbo-1.5.90/cjpeg.c:640:3
+    #5 0x74663a9dc1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #6 0x74663a9dc28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x5848a8401e04 in _start (/workspace/tv4/build/cjpeg_v1590_orig_asan+0xd6e04) (BuildId: 74c2d74745f55350099db0a12644cb12c569415e)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:209:26 in get_8bit_row
+Shadow bytes around the buggy address:
+  0x70d639edff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70d639edff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70d639ee0000: fa fa fa fa 00 00 00 00 00 00 00 00 00 04 fa fa
+  0x70d639ee0080: fa fa 00 00 00 00 00 00 00 00 00 07 fa fa fa fa
+  0x70d639ee0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x70d639ee0180: fa fa fa fa[fa]fa fa fa fa fa fa fa fa fa fa fa
+  0x70d639ee0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70d639ee0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70d639ee0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70d639ee0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70d639ee0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1196==ABORTING
+
+=== PATCHED v1.5.90 (TV4) ===
+Unsupported BMP colormap format

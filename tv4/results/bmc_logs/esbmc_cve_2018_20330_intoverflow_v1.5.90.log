@@ -1,0 +1,55 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c
+Converting
+WARNING: no definition for external symbol errno declared at file /esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.112s
+GOTO program processing time: 0.003s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (31 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 18 assignments)
+Generated 4 VCC(s), 4 remaining after simplification (13 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.013s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c line 13 column 5 function main thread 0
+----------------------------------------------------
+  width = 524288 (00000000 00001000 00000000 00000000)
+
+State 2 file /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c line 14 column 5 function main thread 0
+----------------------------------------------------
+  height = 524288 (00000000 00001000 00000000 00000000)
+
+State 6 file /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c line 32 column 5 function main thread 0
+----------------------------------------------------
+  pitch = 2097152 (00000000 00100000 00000000 00000000)
+
+State 7 file /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c line 33 column 5 function main thread 0
+----------------------------------------------------
+Violated property:
+  file /workspace/tv4/harnesses/cve_2018_20330_intoverflow.c line 33 column 5 function main
+  arithmetic overflow on mul
+  CWE: CWE-190, CWE-191
+  !overflow("*", pitch, height)
+
+
+** Results:
+/workspace/tv4/harnesses/cve_2018_20330_intoverflow.c, function main
+  NOT CHECKED  [main.arithmetic-overflow.1]  line 32  arithmetic overflow on mul
+  FAILED       [main.arithmetic-overflow.2]  line 33  arithmetic overflow on mul
+  FAILED       [main.assertion.1]            line 34  alloc_size > 0
+  FAILED       [main.assertion.2]            line 35  (unsigned long long)alloc_size == (unsigned long long)width * (unsigned long long)pixelSize * (unsigned long long)height
+
+** 3 of 4 properties failed, 1 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux
