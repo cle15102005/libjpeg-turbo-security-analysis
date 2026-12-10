@@ -1,0 +1,53 @@
+Corrupt JPEG data: premature end of data segment
+=================================================================
+==23==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x745f180eff20 at pc 0x5ebd489f5779 bp 0x7ffe930728b0 sp 0x7ffe930728a8
+WRITE of size 1 at 0x745f180eff20 thread T0
+    #0 0x5ebd489f5778 in encode_one_block /workspace/targets/libjpeg-turbo-1.5.90/jchuff.c:593:15
+    #1 0x5ebd489b147e in encode_mcu_huff /workspace/targets/libjpeg-turbo-1.5.90/jchuff.c:677:12
+    #2 0x5ebd48938e37 in compress_output /workspace/targets/libjpeg-turbo-1.5.90/jctrans.c:349:12
+    #3 0x5ebd4891c645 in jpeg_finish_compress /workspace/targets/libjpeg-turbo-1.5.90/jcapimin.c:186:12
+    #4 0x5ebd488ea91f in main /workspace/targets/libjpeg-turbo-1.5.90/jpegtran.c:581:3
+    #5 0x785f19dcf1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #6 0x785f19dcf28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x5ebd48801cc4 in _start (/workspace/build/jpegtran_v1590_asan+0xf1cc4) (BuildId: b0d7eb57c6e7ce1ee8ea01febaeeaf63a18251c8)
+
+Address 0x745f180eff20 is located in stack of thread T0 at offset 288 in frame
+    #0 0x5ebd489b3467 in encode_one_block /workspace/targets/libjpeg-turbo-1.5.90/jchuff.c:504
+
+  This frame has 1 object(s):
+    [32, 288) '_buffer' (line 508) <== Memory access at offset 288 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /workspace/targets/libjpeg-turbo-1.5.90/jchuff.c:593:15 in encode_one_block
+Shadow bytes around the buggy address:
+  0x745f180efc80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180efd00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180efd80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180efe00: f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00 00
+  0x745f180efe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x745f180eff00: 00 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 00 00 00 00
+  0x745f180eff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x745f180f0000: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180f0080: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180f0100: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x745f180f0180: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==23==ABORTING

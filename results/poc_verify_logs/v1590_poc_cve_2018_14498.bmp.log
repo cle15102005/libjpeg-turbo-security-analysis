@@ -1,0 +1,53 @@
+=================================================================
+==4955==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x70c76d7e01a7 at pc 0x61f2a9927c38 bp 0x7ffe049be2e0 sp 0x7ffe049be2d8
+READ of size 1 at 0x70c76d7e01a7 thread T0
+    #0 0x61f2a9927c37 in get_8bit_row /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:209:26
+    #1 0x61f2a98fb7c1 in main /workspace/targets/libjpeg-turbo-1.5.90/cjpeg.c:664:21
+    #2 0x74576e5691c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x74576e56928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x61f2a9812e04 in _start (/workspace/build/cjpeg_v1590_asan+0xd6e04) (BuildId: 58d12dff0eab856c9760fd9e6a176f6703cec502)
+
+0x70c76d7e01a7 is located 200 bytes after 79-byte region [0x70c76d7e0090,0x70c76d7e00df)
+allocated by thread T0 here:
+    #0 0x61f2a98b6af8 in malloc (/workspace/build/cjpeg_v1590_asan+0x17aaf8) (BuildId: 58d12dff0eab856c9760fd9e6a176f6703cec502)
+    #1 0x61f2a998b427 in alloc_large /workspace/targets/libjpeg-turbo-1.5.90/jmemmgr.c:391:29
+    #2 0x61f2a998bd92 in alloc_sarray /workspace/targets/libjpeg-turbo-1.5.90/jmemmgr.c:475:27
+    #3 0x61f2a991bad4 in start_input_bmp /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:540:24
+    #4 0x61f2a98fb6d2 in main /workspace/targets/libjpeg-turbo-1.5.90/cjpeg.c:640:3
+    #5 0x74576e5691c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #6 0x74576e56928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x61f2a9812e04 in _start (/workspace/build/cjpeg_v1590_asan+0xd6e04) (BuildId: 58d12dff0eab856c9760fd9e6a176f6703cec502)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /workspace/targets/libjpeg-turbo-1.5.90/rdbmp.c:209:26 in get_8bit_row
+Shadow bytes around the buggy address:
+  0x70c76d7dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70c76d7dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x70c76d7e0000: fa fa fa fa 00 00 00 00 00 00 00 00 03 fa fa fa
+  0x70c76d7e0080: fa fa 00 00 00 00 00 00 00 00 00 07 fa fa fa fa
+  0x70c76d7e0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x70c76d7e0180: fa fa fa fa[fa]fa fa fa fa fa fa fa fa fa fa fa
+  0x70c76d7e0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70c76d7e0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70c76d7e0300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70c76d7e0380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70c76d7e0400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==4955==ABORTING
