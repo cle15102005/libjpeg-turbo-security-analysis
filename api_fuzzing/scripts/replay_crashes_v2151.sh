@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-TV2_DIR="${ROOT_DIR}/tv2"
+TV2_DIR="${ROOT_DIR}/api_fuzzing"
 BUILD_DIR="${TV2_DIR}/build"
 CAMP_DIR="${TV2_DIR}/results/campaigns"
 OUT_MD="${TV2_DIR}/results/cross_version_replay_v2151.md"

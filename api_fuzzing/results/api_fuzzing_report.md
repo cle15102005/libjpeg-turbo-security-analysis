@@ -9,7 +9,7 @@
   - `tjLoadImage()` (4h AFL++ + 4h Honggfuzz)
   - `jpeg_skip_scanlines()` (4h AFL++ + 4h Honggfuzz)
   - `tjDecompress2()` (6h AFL++ + 6h Honggfuzz)
-- **Coverage measurement**: Hourly full-corpus `-O0` `llvm-cov` snapshots recorded in `tv2/results/coverage/api_coverage.csv`
+- **Coverage measurement**: Hourly full-corpus `-O0` `llvm-cov` snapshots recorded in `api_fuzzing/results/coverage/api_coverage.csv`
 
 All analyzed crash inputs were replayed against `v1.5.90` and `v2.1.5.1`. Findings reproduced on `v1.5.90` produced zero sanitizer errors on `v2.1.5.1`.
 
@@ -53,7 +53,7 @@ All analyzed crash inputs were replayed against `v1.5.90` and `v2.1.5.1`. Findin
 
 - **AFL++ (6h)**: 2,416 corpus files, 51,668,988 total executions (2,372.33 execs/s at hour 6, 38.57% bitmap coverage), 22.72% line / 19.77% branch coverage, 0 crashes, 0 hangs.
 - **Honggfuzz (6h)**: 53,633 corpus files, 22.65% line / 19.85% branch coverage, 100 `SIGVTALRM` timeout files (>2s under ASan+UBSan).
-- **Timeout triage**: Replaying all 100 Honggfuzz `SIGVTALRM` files standalone against `cov_tjdecompress2_v1590` (without ASan+UBSan, 3s limit per file) yielded `total=100`, `non_sigvtalrm=0`, `hangs_gt_3s=0`, `signal_crashes=0` — confirming all 100 entries are ASan+UBSan instrumentation slowdown timeouts rather than real memory-safety bugs or DoS hangs. See `tv2/results/tjdecompress2_cuong_summary.md` for full hourly tables.
+- **Timeout triage**: Replaying all 100 Honggfuzz `SIGVTALRM` files standalone against `cov_tjdecompress2_v1590` (without ASan+UBSan, 3s limit per file) yielded `total=100`, `non_sigvtalrm=0`, `hangs_gt_3s=0`, `signal_crashes=0` — confirming all 100 entries are ASan+UBSan instrumentation slowdown timeouts rather than real memory-safety bugs or DoS hangs. See `api_fuzzing/results/tjdecompress2_summary.md` for full hourly tables.
 
 ## 4. Consolidated Findings
 
@@ -70,7 +70,7 @@ All analyzed crash inputs were replayed against `v1.5.90` and `v2.1.5.1`. Findin
 
 ## 5. CVE Test Scope & Baseline PoC Verification (`verify_api_cves.sh`)
 
-All 4 targeted TV2 API CVEs were deterministically verified against `v1.5.90` and `v2.1.5.1` using `./tv2/scripts/verify_api_cves.sh` (logs saved in `tv2/results/poc_verify_logs/`):
+All 4 targeted TV2 API CVEs were deterministically verified against `v1.5.90` and `v2.1.5.1` using `./api_fuzzing/scripts/verify_api_cves.sh` (logs saved in `api_fuzzing/results/poc_verify_logs/`):
 
 | CVE | Target API | Fuzzing Result | Baseline PoC (`v1.5.90`) | Baseline PoC (`v2.1.5.1`) |
 | --- | --- | --- | --- | --- |
@@ -86,28 +86,28 @@ All 4 targeted TV2 API CVEs were deterministically verified against `v1.5.90` an
 ```bash
 # 1. Build base and TV2 Docker images (includes AFL++, Honggfuzz, LLVM coverage tools)
 docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
-docker build -t libjpeg-tv2-env -f docker/Dockerfile.tv2 .
+docker build -t libjpeg-tv2-env -f docker/Dockerfile.api .
 
 # 2. Build v1.5.90 & v2.1.5.1 reproducers, fuzzers, and -O0 llvm-cov binaries
-docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env ./tv2/scripts/build_tv2.sh
+docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env ./api_fuzzing/scripts/build_tv2.sh
 
 # 3. Verify all 4 targeted API CVEs (v1.5.90 vs v2.1.5.1)
-docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env ./tv2/scripts/verify_api_cves.sh
+docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env ./api_fuzzing/scripts/verify_api_cves.sh
 
 # 4. Run fuzzing + hourly coverage campaign for any target
 docker run --rm -v "${PWD}:/workspace" libjpeg-tv2-env \
-  ./tv2/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>
+  ./api_fuzzing/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>
 ```
 
 ### Committed Artifacts
-- Baseline PoC verification logs (4/4 API CVEs, `v1.5.90` vs `v2.1.5.1`): `tv2/results/poc_verify_logs/`
-- Unified hourly coverage CSV (all 3 API targets): `tv2/results/coverage/api_coverage.csv`
-- `tjDecompress2` 6h breakdown & timeout triage: `tv2/results/tjdecompress2_cuong_summary.md` (`tv2/results/coverage/api_coverage_tjdecompress2.csv`)
+- Baseline PoC verification logs (4/4 API CVEs, `v1.5.90` vs `v2.1.5.1`): `api_fuzzing/results/poc_verify_logs/`
+- Unified hourly coverage CSV (all 3 API targets): `api_fuzzing/results/coverage/api_coverage.csv`
+- `tjDecompress2` 6h breakdown & timeout triage: `api_fuzzing/results/tjdecompress2_summary.md` (`api_fuzzing/results/coverage/api_coverage_tjdecompress2.csv`)
 - AFL++ crash analysis & logs:
-  - `tv2/results/phase7_crash_analysis/afl/tjloadimage/` (`REPORT.md`, `crash_replay.csv`, `logs/`)
-  - `tv2/results/phase7_crash_analysis/afl/skip_scanlines/` (`REPORT.md`, `crash_groups.csv`, `crash_replay.csv`, Windows-safe representative `logs/`)
+  - `api_fuzzing/results/phase7_crash_analysis/afl/tjloadimage/` (`REPORT.md`, `crash_replay.csv`, `logs/`)
+  - `api_fuzzing/results/phase7_crash_analysis/afl/skip_scanlines/` (`REPORT.md`, `crash_groups.csv`, `crash_replay.csv`, Windows-safe representative `logs/`)
 - Honggfuzz deduplicated crash analysis & representative PoCs:
-  - `tv2/results/phase7_crash_analysis/hfuzz_v1590/REPORT.md`
-  - `tv2/results/phase7_crash_analysis/hfuzz_v1590/all_replays/regrouped.csv`
-  - `tv2/results/phase7_crash_analysis/hfuzz_v1590/all_replays/group_logs/` (13 representative logs, 1 per deduplicated group)
-  - `tv2/results/phase7_crash_analysis/hfuzz_v1590/representative_inputs/` (`MANIFEST.csv` + 13 representative `.fuzz` inputs)
+  - `api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/REPORT.md`
+  - `api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/all_replays/regrouped.csv`
+  - `api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/all_replays/group_logs/` (13 representative logs, 1 per deduplicated group)
+  - `api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/representative_inputs/` (`MANIFEST.csv` + 13 representative `.fuzz` inputs)

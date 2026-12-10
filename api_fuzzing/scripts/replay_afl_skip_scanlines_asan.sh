@@ -2,12 +2,12 @@
 set -uo pipefail
 
 TARGET="skip_scanlines"
-ROOT="tv2/results/phase6_afl"
-OUT="tv2/results/phase7_crash_analysis/afl/${TARGET}"
+ROOT="api_fuzzing/results/phase6_afl"
+OUT="api_fuzzing/results/phase7_crash_analysis/afl/${TARGET}"
 LOGS="$OUT/logs"
 
-BIN1590="tv2/build/v1590/repro_skip_scanlines"
-BIN2151="tv2/build/v2151/repro_skip_scanlines"
+BIN1590="api_fuzzing/build/v1590/repro_skip_scanlines"
+BIN2151="api_fuzzing/build/v2151/repro_skip_scanlines"
 
 mkdir -p "$LOGS"
 CSV="$OUT/crash_replay.csv"

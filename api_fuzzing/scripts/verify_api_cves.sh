@@ -2,7 +2,7 @@
 set -uo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-TV2_DIR="${ROOT_DIR}/tv2"
+TV2_DIR="${ROOT_DIR}/api_fuzzing"
 BUILD_DIR="${TV2_DIR}/build"
 POC_DIR="${TV2_DIR}/seeds/poc_targeted"
 LOGS_DIR="${TV2_DIR}/results/poc_verify_logs"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TV2 Phase 6: v1.5.90 API fuzzing + hourly LLVM coverage.
-# Usage: ./tv2/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>
+# Usage: ./api_fuzzing/scripts/run_campaign_and_cov.sh <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <hours>
 
 set -euo pipefail
 
@@ -9,7 +9,7 @@ TARGET="${2:?Usage: $0 <afl|hfuzz> <tjloadimage|tjdecompress2|skip_scanlines> <h
 HOURS="${3:?Please specify campaign duration in hours}"
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-TV2_DIR="${ROOT_DIR}/tv2"
+TV2_DIR="${ROOT_DIR}/api_fuzzing"
 BUILD_DIR="${TV2_DIR}/build/v1590"
 RESULTS_DIR="${TV2_DIR}/results"
 CSV_FILE="${RESULTS_DIR}/coverage/api_coverage.csv"
@@ -106,7 +106,7 @@ else
             --workspace '${OUT_DIR}/workspace' \
             --crashdir '${CRASH_DIR}' \
             --threads 1 --tmout_sigvtalrm --timeout 2 \
-            -- '${FUZZ_BIN}'" "/tmp/tv2_hfuzz_${TARGET}.log"
+            -- '${FUZZ_BIN}'" "/tmp/api_fuzzing_hfuzz_${TARGET}.log"
     ) &
     FUZZ_PID=$!
 fi
@@ -116,7 +116,7 @@ echo "[*] Output: ${OUT_DIR}"
 
 measure_hour() {
     local hr="$1"
-    local prof_dir="/tmp/tv2_prof_${FUZZER}_${TARGET}_${hr}"
+    local prof_dir="/tmp/api_fuzzing_prof_${FUZZER}_${TARGET}_${hr}"
     mkdir -p "${prof_dir}"
     rm -f "${prof_dir}"/*
 
@@ -169,7 +169,7 @@ measure_hour() {
         fi
     else
         crashes=$(find "${CRASH_DIR}" -maxdepth 1 -type f ! -name '*.log' | wc -l | xargs)
-        eps=$(grep -oE 'Speed[[:space:]]*:[[:space:]]*[0-9]+/sec[[:space:]]+\[avg:[[:space:]]*[0-9]+\]' "/tmp/tv2_hfuzz_${TARGET}.log" |
+        eps=$(grep -oE 'Speed[[:space:]]*:[[:space:]]*[0-9]+/sec[[:space:]]+\[avg:[[:space:]]*[0-9]+\]' "/tmp/api_fuzzing_hfuzz_${TARGET}.log" |
             tail -n 1 | sed -E 's/.*\[avg:[[:space:]]*([0-9]+)\].*/\1/' || true)
         eps="${eps:-0}"
     fi
@@ -185,7 +185,7 @@ measure_hour() {
 for ((h=1; h<=HOURS; h++)); do
     sleep 3600
     if ! kill -0 "${FUZZ_PID}" 2>/dev/null; then
-        echo "[!] Fuzzer exited unexpectedly. Check /tmp/tv2_${FUZZER}_${TARGET}.log"
+        echo "[!] Fuzzer exited unexpectedly. Check /tmp/api_fuzzing_${FUZZER}_${TARGET}.log"
         exit 1
     fi
     measure_hour "${h}"

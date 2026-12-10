@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from collections import defaultdict
 
-ROOT = Path("tv2/results/phase7_crash_analysis/afl/skip_scanlines")
+ROOT = Path("api_fuzzing/results/phase7_crash_analysis/afl/skip_scanlines")
 LOGS = ROOT / "logs"
 
 groups = defaultdict(list)

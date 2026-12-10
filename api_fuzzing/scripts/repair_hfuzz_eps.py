@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-CSV = Path("tv2/results/coverage/api_coverage.csv")
+CSV = Path("api_fuzzing/results/coverage/api_coverage.csv")
 LOCK = Path(str(CSV) + ".lock")
 
 CONTAINERS = {

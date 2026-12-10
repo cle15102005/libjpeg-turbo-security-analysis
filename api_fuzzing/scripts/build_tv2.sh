@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
 TARGETS_DIR="${ROOT_DIR}/targets"
-TV2_DIR="${ROOT_DIR}/tv2"
+TV2_DIR="${ROOT_DIR}/api_fuzzing"
 BUILD_DIR="${TV2_DIR}/build"
 HARNESS_DIR="${TV2_DIR}/harness"
 HFUZZ_DIR="${HFUZZ_DIR:-/opt/honggfuzz}"

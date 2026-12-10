@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-OUT="tv2/results/phase7_crash_analysis/afl/tjloadimage"
+OUT="api_fuzzing/results/phase7_crash_analysis/afl/tjloadimage"
 LOGS="$OUT/logs"
 INPUTS="/tmp/tjloadimage_crashes.txt"
 
-BIN1590="tv2/build/v1590/repro_tjloadimage"
-BIN2151="tv2/build/v2151/repro_tjloadimage"
+BIN1590="api_fuzzing/build/v1590/repro_tjloadimage"
+BIN2151="api_fuzzing/build/v2151/repro_tjloadimage"
 
 mkdir -p "$LOGS"
 CSV="$OUT/crash_replay.csv"

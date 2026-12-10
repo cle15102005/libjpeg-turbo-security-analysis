@@ -7,11 +7,11 @@ from pathlib import Path
 from collections import defaultdict
 
 ROOT = Path.cwd()
-BASE = ROOT / "tv2/results/phase6_hfuzz_rerun_4h"
-OUT = ROOT / "tv2/results/phase7_crash_analysis/hfuzz_v1590/all_replays"
+BASE = ROOT / "api_fuzzing/results/phase6_hfuzz_rerun_4h"
+OUT = ROOT / "api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/all_replays"
 
-TJ_BIN = ROOT / "tv2/build/v1590/repro_tjloadimage"
-SKIP_BIN = ROOT / "tv2/build/v1590/repro_skip_scanlines"
+TJ_BIN = ROOT / "api_fuzzing/build/v1590/repro_tjloadimage"
+SKIP_BIN = ROOT / "api_fuzzing/build/v1590/repro_skip_scanlines"
 
 TJ_DIR = BASE / "tjloadimage_v1590/crashes"
 SKIP_DIR = BASE / "skip_scanlines_v1590/crashes"
