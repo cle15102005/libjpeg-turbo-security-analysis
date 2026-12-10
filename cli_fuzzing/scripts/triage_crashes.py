@@ -94,7 +94,7 @@ def main():
 
     bin_name, flags = TARGET_CONFIG[args.target]
     binary = Path(args.binary or f"/workspace/build/{bin_name}_v1590_asan")
-    out_dir = Path(args.out_dir or f"/workspace/results/crashes_{args.target}")
+    out_dir = Path(args.out_dir or f"/workspace/cli_fuzzing/results/crashes_{args.target}")
     crashes_dir = Path(args.crashes_dir)
 
     for grp in ("group_a_target_cves", "group_b_other_known", "group_c_new_or_unknown"):

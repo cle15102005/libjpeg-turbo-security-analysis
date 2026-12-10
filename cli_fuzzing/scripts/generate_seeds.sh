@@ -3,9 +3,9 @@
 set -euo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-CJPEG_DIR="${ROOT_DIR}/seeds/cjpeg"
-TGA_DIR="${ROOT_DIR}/seeds/cjpeg_targa"
-JPEG_DIR="${ROOT_DIR}/seeds/jpeg"
+CJPEG_DIR="${ROOT_DIR}/cli_fuzzing/seeds/cjpeg"
+TGA_DIR="${ROOT_DIR}/cli_fuzzing/seeds/cjpeg_targa"
+JPEG_DIR="${ROOT_DIR}/cli_fuzzing/seeds/jpeg"
 
 mkdir -p "${CJPEG_DIR}" "${TGA_DIR}" "${JPEG_DIR}"
 
@@ -27,10 +27,10 @@ convert -size 16x16 gradient:green-yellow -sampling-factor 4:2:2 -quality 50 "JP
 convert -size 16x16 gradient:black-white -interlace Plane -quality 50 "JPG:${JPEG_DIR}/seed_prog.jpg"
 
 echo "[*] Generating low-maxval PPM, minimal CLI PoCs, and non-crashing near-PoCs..."
-python3 "${ROOT_DIR}/scripts/generate_cli_pocs.py" --root "${ROOT_DIR}"
+python3 "${ROOT_DIR}/cli_fuzzing/scripts/generate_cli_pocs.py" --root "${ROOT_DIR}"
 
 echo "[*] Checking all seed sizes:"
-for dir in "${CJPEG_DIR}" "${TGA_DIR}" "${JPEG_DIR}" "${ROOT_DIR}/seeds/near_poc" "${ROOT_DIR}/seeds/poc_targeted"; do
+for dir in "${CJPEG_DIR}" "${TGA_DIR}" "${JPEG_DIR}" "${ROOT_DIR}/cli_fuzzing/seeds/near_poc" "${ROOT_DIR}/cli_fuzzing/seeds/poc_targeted"; do
     echo "  Directory: ${dir}"
     for f in "${dir}"/*; do
         [ -f "$f" ] || continue

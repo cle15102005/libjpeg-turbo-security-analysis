@@ -3,15 +3,15 @@
 set -euo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-POC_DIR="${ROOT_DIR}/seeds/poc_targeted"
-LOGS_DIR="${ROOT_DIR}/results/poc_verify_logs"
+POC_DIR="${ROOT_DIR}/cli_fuzzing/seeds/poc_targeted"
+LOGS_DIR="${ROOT_DIR}/cli_fuzzing/results/poc_verify_logs"
 BUILD_DIR="${ROOT_DIR}/build"
 
 mkdir -p "${POC_DIR}" "${LOGS_DIR}"
 
 if [ ! -f "${POC_DIR}/poc_cve_2018_14498.bmp" ]; then
     echo "[*] Generating deterministic CLI PoCs..."
-    python3 "${ROOT_DIR}/scripts/generate_cli_pocs.py" --root "${ROOT_DIR}"
+    python3 "${ROOT_DIR}/cli_fuzzing/scripts/generate_cli_pocs.py" --root "${ROOT_DIR}"
 fi
 
 echo "=== TV1 CLI Baseline PoC Verification (v1.5.90 vs v2.1.5.1) ==="

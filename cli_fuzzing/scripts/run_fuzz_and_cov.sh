@@ -8,28 +8,28 @@ MODE="${2:-unguided}"
 HOURS="${3:-5}"
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-CSV_FILE="${ROOT_DIR}/results/cli_coverage.csv"
+CSV_FILE="${ROOT_DIR}/cli_fuzzing/results/cli_coverage.csv"
 
 case "${TARGET}" in
     cjpeg)
         BIN_BASE="cjpeg"
         EXTRA_FLAGS="-outfile /dev/null @@"
-        BASE_SEEDS="${ROOT_DIR}/seeds/cjpeg"
+        BASE_SEEDS="${ROOT_DIR}/cli_fuzzing/seeds/cjpeg"
         ;;
     cjpeg_targa)
         BIN_BASE="cjpeg"
         EXTRA_FLAGS="-targa -outfile /dev/null @@"
-        BASE_SEEDS="${ROOT_DIR}/seeds/cjpeg_targa"
+        BASE_SEEDS="${ROOT_DIR}/cli_fuzzing/seeds/cjpeg_targa"
         ;;
     djpeg)
         BIN_BASE="djpeg"
         EXTRA_FLAGS="-bmp -colors 256 -outfile /dev/null @@"
-        BASE_SEEDS="${ROOT_DIR}/seeds/jpeg"
+        BASE_SEEDS="${ROOT_DIR}/cli_fuzzing/seeds/jpeg"
         ;;
     jpegtran)
         BIN_BASE="jpegtran"
         EXTRA_FLAGS="-rotate 90 -outfile /dev/null @@"
-        BASE_SEEDS="${ROOT_DIR}/seeds/jpeg"
+        BASE_SEEDS="${ROOT_DIR}/cli_fuzzing/seeds/jpeg"
         ;;
     *)
         echo "Usage: $0 <cjpeg|cjpeg_targa|djpeg|jpegtran> <unguided|near_poc> [hours]"
@@ -45,17 +45,17 @@ if [ "${MODE}" = "unguided" ]; then
     INPUT_DIR="${BASE_SEEDS}"
 elif [ "${MODE}" = "near_poc" ]; then
     # Use non-crashing near-PoCs (never raw crashing PoCs, which AFL++ skips on dry-run)
-    INPUT_DIR="${ROOT_DIR}/seeds/combined_${TARGET}_near_poc"
+    INPUT_DIR="${ROOT_DIR}/cli_fuzzing/seeds/combined_${TARGET}_near_poc"
     mkdir -p "${INPUT_DIR}"
     rm -f "${INPUT_DIR}"/*
     cp -f "${BASE_SEEDS}"/* "${INPUT_DIR}/"
-    cp -f "${ROOT_DIR}/seeds/near_poc"/* "${INPUT_DIR}/" 2>/dev/null || true
+    cp -f "${ROOT_DIR}/cli_fuzzing/seeds/near_poc"/* "${INPUT_DIR}/" 2>/dev/null || true
 else
     echo "Usage: $0 <cjpeg|cjpeg_targa|djpeg|jpegtran> <unguided|near_poc> [hours]"
     exit 1
 fi
 
-OUT_DIR="${ROOT_DIR}/results/out_${TARGET}_${MODE}"
+OUT_DIR="${ROOT_DIR}/cli_fuzzing/results/out_${TARGET}_${MODE}"
 mkdir -p "$(dirname "${CSV_FILE}")" "${OUT_DIR}"
 
 if [ ! -f "${CSV_FILE}" ]; then

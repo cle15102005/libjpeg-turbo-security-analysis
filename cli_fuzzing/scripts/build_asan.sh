@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT_DIR="${ROOT_DIR:-/workspace}"
 TARGETS_DIR="${ROOT_DIR}/targets"
 BUILD_DIR="${ROOT_DIR}/build"
-LOGS_DIR="${ROOT_DIR}/results/poc_verify_logs"
+LOGS_DIR="${ROOT_DIR}/cli_fuzzing/results/poc_verify_logs"
 
 mkdir -p "${TARGETS_DIR}" "${BUILD_DIR}" "${LOGS_DIR}"
 
