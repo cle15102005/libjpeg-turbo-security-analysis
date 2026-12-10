@@ -37,7 +37,7 @@ Comparative empirical security evaluation of `libjpeg-turbo` across **CLI Fuzzin
 | [`cli_fuzzing/`](cli_fuzzing/) | `cli-fuzzing` | Hải | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [Guide](cli_fuzzing/README.md) · [cli_fuzzing_report.md](cli_fuzzing/results/cli_fuzzing_report.md) |
 | [`api_fuzzing/`](api_fuzzing/) | `api-fuzzing` | Linh & Cường | AFL++ vs HonggFuzz (Persistent Mode), `llvm-cov` (`-O0`) | [Guide](api_fuzzing/README.md) · [api_fuzzing_report.md](api_fuzzing/results/api_fuzzing_report.md) |
 | [`static_analysis/`](static_analysis/) | `static-analysis` | Cường | Cppcheck, Clang `scan-build`, Meta Infer, GCC `-fanalyzer`, Semgrep, CodeQL | [static_analysis_report.md](static_analysis/results/static_analysis_report.md) |
-| [`model_checking/`](model_checking/) | `model-checking` | Huy | ESBMC 8.8.0, CBMC (`--unwind 8`), Bug Injection & Patch Verification | [Guide](model_checking/README.md) · [model_checking_report.md](model_checking/results/model_checking_report.md) |
+| [`model_checking/`](model_checking/) | `model-checking` | Huy | ESBMC 8.8.0, CBMC (`--unwind 8`), Patch Verification | [Guide](model_checking/README.md) · [model_checking_report.md](model_checking/results/model_checking_report.md) |
 | [`docker/`](docker/) | shared | All | `Dockerfile` (base), `Dockerfile.api`, `Dockerfile.static`, `Dockerfile.bmc` | — |
 
 ---
@@ -79,6 +79,5 @@ docker build -t libjpeg-bmc-env -f docker/Dockerfile.bmc .
 docker run -it --rm -v "$(pwd):/workspace" libjpeg-bmc-env bash
 # Inside container:
 ./model_checking/scripts/run_bmc.sh
-python3 model_checking/bonus/inject_bugs.py
 ./model_checking/bonus/patch_cve_2018_14498.sh
 ```
