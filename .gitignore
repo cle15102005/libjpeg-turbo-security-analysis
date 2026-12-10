@@ -1,30 +1,44 @@
 targets/
 build/
-seeds/combined_seeded/
-results/out_unguided/
-results/out_seeded/
 *.tar.gz
 *.zip
 *.profraw
 *.profdata
+*.lock
 __pycache__/
+.vscode/
+HONGGFUZZ.REPORT.TXT
+*Zone.Identifier
 
-# TV2 build artifacts
-tv2/build/
+# CLI fuzzing build & raw campaign outputs
+cli_fuzzing/build/
+cli_fuzzing/seeds/combined_seeded/
+cli_fuzzing/results/out_unguided/
+cli_fuzzing/results/out_seeded/
 
-# TV2 fuzzing intermediate data
-tv2/results/**/default/
-tv2/results/**/corpus/
-tv2/results/**/*.profraw
-tv2/results/**/*.profdata
-tv2/results/**/*.honggfuzz.cov
-tv2/results/**/fastresume.bin
-tv2/results/**/plot_data
-tv2/results/**/fuzzer_setup
-tv2/results/**/cmdline
-tv2/results/**/fuzz_bitmap
-tv2/results/**/pid
-tv2/results/**/HF.sanitizer.log.*
-tv2/results/**/SIGABRT*.fuzz
-tv2/results/**/HONGGFUZZ.REPORT.TXT
-tv2/results/**/*.pid
+# API fuzzing build & raw campaign dumps
+api_fuzzing/build/
+api_fuzzing/results/campaigns/
+api_fuzzing/results/phase6_hfuzz/*/workspace/
+api_fuzzing/results/phase6_hfuzz_rerun_4h/
+api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/all_replays/all_replays.csv
+api_fuzzing/results/phase7_crash_analysis/hfuzz_v1590/all_replays/groups.csv
+api_fuzzing/results/**/default/
+api_fuzzing/results/**/corpus/
+api_fuzzing/results/**/*.profraw
+api_fuzzing/results/**/*.profdata
+api_fuzzing/results/**/*.honggfuzz.cov
+api_fuzzing/results/**/fastresume.bin
+api_fuzzing/results/**/plot_data
+api_fuzzing/results/**/fuzzer_setup
+api_fuzzing/results/**/cmdline
+api_fuzzing/results/**/fuzz_bitmap
+api_fuzzing/results/**/pid
+api_fuzzing/results/**/HF.sanitizer.log.*
+api_fuzzing/results/**/SIGABRT*.fuzz
+api_fuzzing/results/**/HONGGFUZZ.REPORT.TXT
+api_fuzzing/results/**/*.pid
+
+# Static analysis & Model checking temporary builds
+static_analysis/work/
+model_checking/build/
