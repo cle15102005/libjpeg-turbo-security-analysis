@@ -5,8 +5,8 @@
 set -euo pipefail
 
 ROOT_DIR="${ROOT_DIR:-/workspace}"
-RESULTS_DIR="${ROOT_DIR}/static/results"
-WORK_DIR="/tmp/static_work"
+RESULTS_DIR="${ROOT_DIR}/static_analysis_analysis/results"
+WORK_DIR="/tmp/static_analysis_work"
 
 SCAN_BUILD_BIN="$(command -v scan-build || command -v scan-build-20 || command -v scan-build-18 || true)"
 CLANG_BIN="$(command -v clang || command -v clang-20 || command -v clang-18 || true)"
@@ -140,4 +140,4 @@ analyze_version "1.5.90" "v1590"
 analyze_version "2.1.5.1" "v2151"
 
 echo "[*] Done. Results saved to $RESULTS_DIR"
-echo "    Next: python3 static/parse_results.py && python3 static/apply_triage.py"
+echo "    Next: python3 static_analysis/parse_results.py && python3 static_analysis/apply_triage.py"

@@ -9,7 +9,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-RESULTS_DIR = os.path.join("static", "results")
+RESULTS_DIR = os.path.join("static_analysis", "results")
 VERSIONS = [("v1.5.90", "v1590"), ("v2.1.5.1", "v2151")]
 
 CVE_TARGET_FILES = {

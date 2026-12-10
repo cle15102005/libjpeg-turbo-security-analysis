@@ -4,8 +4,8 @@
 - **Target versions:** `libjpeg-turbo` **v1.5.90** (vulnerable baseline, 78 C files compiled) vs **v2.1.5.1** (patched baseline, 79 C files compiled).
 - **Evaluation strategy (3 dimensions):**
   1. **Blind SAST ("Soi mù" — 6 tools, zero CVE-specific rules):** Cppcheck 2.13.0, Clang Static Analyzer (`scan-build`, Clang 20.1.2), Meta Infer v1.3.0 (`--bufferoverrun` + `pulse`), GCC 11.5 `-fanalyzer`, Semgrep 1.188.0 (`--config p/c`), and CodeQL v2.27.6 (`codeql/cpp-queries:codeql-suites/cpp-security-extended.qls`, 98 queries).
-  2. **FP Tuning (`ERREXIT` `noreturn` modeling + Clang Taint):** Modeling `libjpeg-turbo`'s `longjmp`-based `ERREXIT*` macros as `noreturn` (`static/rules/libjpeg.cfg` + temporary `jerror.h` annotation) and enabling Clang `optin.taint.GenericTaint` / GCC `-fanalyzer-checker=taint` to measure false-positive reduction without losing true positives.
-  3. **Targeted SAST ("Soi biết trước" — 4 CWE-class rules):** Comparing semantic/type-aware custom **CodeQL** queries (`static/rules/codeql_custom/`) against lightweight AST pattern **Semgrep** YAML rules (`static/rules/semgrep_custom.yml`) across both `v1.5.90` and `v2.1.5.1` to test both detection and patch verification.
+  2. **FP Tuning (`ERREXIT` `noreturn` modeling + Clang Taint):** Modeling `libjpeg-turbo`'s `longjmp`-based `ERREXIT*` macros as `noreturn` (`static_analysis/rules/libjpeg.cfg` + temporary `jerror.h` annotation) and enabling Clang `optin.taint.GenericTaint` / GCC `-fanalyzer-checker=taint` to measure false-positive reduction without losing true positives.
+  3. **Targeted SAST ("Soi biết trước" — 4 CWE-class rules):** Comparing semantic/type-aware custom **CodeQL** queries (`static_analysis/rules/codeql_custom/`) against lightweight AST pattern **Semgrep** YAML rules (`static_analysis/rules/semgrep_custom.yml`) across both `v1.5.90` and `v2.1.5.1` to test both detection and patch verification.
 - **Manual triage scope (baseline):** 100% of Cppcheck `error`-level findings repo-wide and 100% of priority findings inside the 8 CVE target files (`rdbmp.c`, `rdppm.c`, `rdtarga.c`, `wrbmp.c`, `turbojpeg.c`, `jchuff.c`, `jdapistd.c`, `jutils.c`).
 
 ---
@@ -94,8 +94,8 @@ To evaluate SAST sensitivity against newly introduced regressions (unknown to de
 ---
 
 ## 7. Artifacts & Reproducibility
-- **Baseline results (Cppcheck & `scan-build`):** `static/results/cppcheck_*.xml`, `static/results/scan_build_*/`, `static/results/static_findings_all.csv`, `static/results/static_findings_priority.csv`, `static/results/timing.csv`
-- **Extended 6-tool, tuning & Bug-Injection results:** `static/results/advanced/`
+- **Baseline results (Cppcheck & `scan-build`):** `static_analysis/results/cppcheck_*.xml`, `static_analysis/results/scan_build_*/`, `static_analysis/results/static_analysis_findings_all.csv`, `static_analysis/results/static_analysis_findings_priority.csv`, `static_analysis/results/timing.csv`
+- **Extended 6-tool, tuning & Bug-Injection results:** `static_analysis/results/advanced/`
   - CodeQL Blind & AST-Refined Targeted SARIF: `codeql_blind_v1590.sarif`, `codeql_blind_v2151.sarif`, `codeql_targeted_v1590.sarif`, `codeql_targeted_v2151.sarif`
   - Bug-Injection sensitivity artifacts: `injected_bugs.diff`, `codeql_targeted_v2151_inj.sarif`, `codeql_blind_v2151_inj.sarif`, `cppcheck_inj.xml`, `gcc_inj.log`, `scan_build_inj.log`
   - Meta Infer reports: `infer_v1590_report.json`, `infer_v2151_report.json`
@@ -103,6 +103,6 @@ To evaluate SAST sensitivity against newly introduced regressions (unknown to de
   - Semgrep Blind & Targeted JSON: `semgrep_blind_*.json`, `semgrep_targeted_*.json`
   - Tuned Cppcheck XML & `scan-build` logs: `cppcheck_*_tuned.xml`, `scan_build_*_tuned.log`
 - **Custom rules & tuning configs:**
-  - `static/rules/libjpeg.cfg`
-  - `static/rules/codeql_custom/` (`qlpack.yml`, `q1_signed_dim_mul.ql`, `q2_unchecked_table_index.ql`, `q3_null_cconvert_deref.ql`, `q4_missing_eof_loop.ql`)
-  - `static/rules/semgrep_custom.yml`
+  - `static_analysis/rules/libjpeg.cfg`
+  - `static_analysis/rules/codeql_custom/` (`qlpack.yml`, `q1_signed_dim_mul.ql`, `q2_unchecked_table_index.ql`, `q3_null_cconvert_deref.ql`, `q4_missing_eof_loop.ql`)
+  - `static_analysis/rules/semgrep_custom.yml`

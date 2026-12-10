@@ -6,7 +6,7 @@ Covers all CVE-file findings, Cppcheck errors, and known analyzer FP patterns.
 import csv
 import os
 
-PRIO_CSV = os.path.join("static", "results", "static_findings_priority.csv")
+PRIO_CSV = os.path.join("static_analysis", "results", "static_findings_priority.csv")
 
 
 def classify(row):
@@ -101,7 +101,7 @@ def classify(row):
 
 def main():
     if not os.path.exists(PRIO_CSV):
-        print(f"[ERROR] {PRIO_CSV} not found. Run static/parse_results.py first.")
+        print(f"[ERROR] {PRIO_CSV} not found. Run static_analysis/parse_results.py first.")
         return
 
     with open(PRIO_CSV, "r", encoding="utf-8-sig", newline="") as f:
