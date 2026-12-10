@@ -11,6 +11,7 @@ results/out_seeded/
 __pycache__/
 .vscode/
 HONGGFUZZ.REPORT.TXT
+*Zone.Identifier
 
 # TV2 build artifacts
 tv2/build/

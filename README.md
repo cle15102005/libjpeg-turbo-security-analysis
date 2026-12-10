@@ -30,10 +30,10 @@ Comparative empirical study across **Dynamic Fuzzing** (CLI & API), **Rule-based
 
 | Member | Role | Branch | Tools | Guide & Report |
 |---|---|---|---|---|
-| **Hải (TV1)** | CLI Fuzzing & Baseline | `cli-fuzzing` | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [TV1_README.md](TV1_README.md) · [TV1_TODO.md](TV1_TODO.md) |
+| **Hải (TV1)** | CLI Fuzzing & Baseline | `cli-fuzzing` | AFL++ (LTO + ASan + UBSan + CMPLOG), `llvm-cov` (`-O0`) | [TV1_README.md](TV1_README.md) · [results/TV1_REPORT.md](results/TV1_REPORT.md) |
 | **Linh (TV2)** | API Fuzzing & Fuzzer Comparison | `api-fuzzing` | AFL++ vs HonggFuzz (Persistent Mode), `llvm-cov` (`-O0`) | [tv2/README.md](tv2/README.md) · [tv2/results/FINAL_REPORT_TV2.md](tv2/results/FINAL_REPORT_TV2.md) |
 | **Cường (TV3)** | Full-Repo Static Analysis | `static-analysis` | Cppcheck, Clang `scan-build`, Meta Infer, GCC `-fanalyzer`, Semgrep, CodeQL | [static/STATIC_REPORT.md](static/STATIC_REPORT.md) |
-| **Huy (TV4)** | Bounded Model Checking & Bonus | `model-checking` | ESBMC, CBMC (`--unwind 8`), Bug Injection & CVE Patching | [tv4/README.md](tv4/README.md) · [tv4/TV4_TODO.md](tv4/TV4_TODO.md) |
+| **Huy (TV4)** | Bounded Model Checking & Bonus | `model-checking` | ESBMC 8.8.0, CBMC (`--unwind 8`), Bug Injection & CVE Patching | [tv4/README.md](tv4/README.md) · [tv4/results/TV4_REPORT.md](tv4/results/TV4_REPORT.md) |
 
 ---
 
